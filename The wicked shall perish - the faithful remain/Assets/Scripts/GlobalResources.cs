@@ -149,10 +149,9 @@ public class GlobalResources : MonoBehaviour
                 MilitiaGen();
             }
              
-            
-                FaithGen();
-                MoneyGen();
-                HereticGen();
+            FaithGen();
+            MoneyGen();
+            HereticGen();
             
             
            
