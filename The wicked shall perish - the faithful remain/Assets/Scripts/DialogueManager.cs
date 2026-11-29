@@ -9,141 +9,15 @@ public class DialogueManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public TextMeshProUGUI nameText;
     public TextMeshProUGUI dialogueText;
-
-    //Eri arvot per count if lauseille
-    int nextDialogue = 0;//Uusi per if lause 
-    int nextFaithDialogue = 0;
-    int nextMoneyDialogue = 0;
-    int nextFoodDialogue = 0;
-    int nextHousingDialogue = 0;
-    int nextMilitiaDialogue = 0;
-    int nextHereticDialogue = 0;
-
-
-    float[] dialogueThreshold = { 100f, 1000f, 100000f, 100000000f }; // esimerkkejä, on siis lista asioist, jokasel floatil on oma int eli 100f on 0, 1000f on 1, ja niin edelleen
-    float[] dialogueFaithThreshold = { 100f, 1000f, 100000f, 100000000f };
-    float[] dialogueMoneyThreshold = { 100f, 1000f, 100000f, 100000000f };
-    float[] dialogueFoodThreshold = { 100f, 1000f, 100000f, 100000000f };
-    float[] dialogueHousingThreshold = { 1f, 100f, 1000f, 100000f, 100000000f };
-    float[] dialogueMilitiaThreshold = { 1f, 100f, 1000f, 100000f, 100000000f };
-    float[] dialogueHereticThreshold = { 1f, 100f, 1000f, 100000f, 100000000f };
-
-    
-    //Scriptit
-    GlobalResources globalResources;
-
-    //Puhujat
-    [Header("Speakers first upgrade")]
-    public GameObject townOfficial;
-    public GameObject firstHouse;
-    public GameObject firstHeretic;
-    public GameObject firstMilitia;
-
-    [Header("Speakers increace value")]
-    public GameObject hereticIncreace;
-    public GameObject foodIncreace;
-    public GameObject moneyIncreace;
-
-    [Header("Speakers random event")]
-    [SerializeField] GameObject plague;
-    [SerializeField] GameObject Fire;
-    [SerializeField] GameObject flood;
-    [SerializeField] GameObject Beast;
-    [SerializeField] GameObject whatIsTheCharge;
-
-    float initialSpawn = 30f;
-    float minSpawnDelay = 20f;
-    float maxSpawnDelay = 80f;
-    bool dialogueStarted = false;//Onko dialogi jo käynnissä
+    int currentpage = 1;
 
     private Queue<string> sentences;
 
     void Start()
     {
-        //Debug.Log(GlobalResources.populationCount);
-        Debug.Log(dialogueStarted);
-        StartCoroutine(SpawnRandomEvents());
-        sentences = new Queue<string>();
-        
-    }
-    
-    void Update()
-    {
-        // Populaation kasvu
-        if (GlobalResources.populationCount >= dialogueThreshold[nextDialogue] && !dialogueStarted && nextDialogue < dialogueThreshold.Length)
-        {
-            dialogueStarted = true;
-            TownGrowth(nextDialogue); // sun testi functio
-            nextDialogue++;
-        }
-        //Uskon kasvu
-        if (GlobalResources.faithCount >= dialogueFaithThreshold[nextFaithDialogue] && !dialogueStarted && nextFaithDialogue < dialogueFaithThreshold.Length)
-        {
-            dialogueStarted = true;
-            FaithGrowth(nextFaithDialogue);// functio mikä tapahtuu kun tää kutsutaan
-            nextFaithDialogue++;
-        }
-        //Rahan kasvu
-        if (GlobalResources.moneyCount >= dialogueMoneyThreshold[nextMoneyDialogue] && !dialogueStarted && nextMoneyDialogue < dialogueMoneyThreshold.Length)
-        {
-            dialogueStarted = true;
-            moneyGrowth(nextMoneyDialogue);// functio mikä tapahtuu kun tää kutsutaan
-            nextMoneyDialogue++;
-        }
-        //Ruoka kasvu
-        if (GlobalResources.foodCount >= dialogueFoodThreshold[nextFoodDialogue] && !dialogueStarted && nextFoodDialogue < dialogueFoodThreshold.Length)
-        {
-            dialogueStarted = true;
-            FoodGrowth(nextFoodDialogue);// functio mikä tapahtuu kun tää kutsutaan
-            nextFoodDialogue++;
-        }
-        //Talot kasvaa
-        if (GlobalResources.housingCount >= dialogueHousingThreshold[nextHousingDialogue] && !dialogueStarted && nextHousingDialogue < dialogueHousingThreshold.Length)
-        {
-            dialogueStarted = true;
-            HousingGrowth(nextHousingDialogue);// functio mikä tapahtuu kun tää kutsutaan
-            nextHousingDialogue++;
-        }
-        //Militia kasvu
-        if (GlobalResources.militiaCount >= dialogueMilitiaThreshold[nextMilitiaDialogue] && !dialogueStarted && nextMilitiaDialogue < dialogueMilitiaThreshold.Length)
-        {
-            dialogueStarted = true;
-            MilitiaGrowth(nextMilitiaDialogue);// functio mikä tapahtuu kun tää kutsutaan
-            nextMilitiaDialogue++;
-        }
-        //Heretic kasvu
-        if (GlobalResources.hereticCount >= dialogueHereticThreshold[nextHereticDialogue] && !dialogueStarted && nextHereticDialogue < dialogueHereticThreshold.Length)
-        {
-            dialogueStarted = true;
-            HereticGrowth(nextHereticDialogue);// functio mikä tapahtuu kun tää kutsutaan
-            nextHereticDialogue++;
-        }
-
-    }
-    IEnumerator TriggerPause()//Jos tarvii pistää aikaa väliin
-    {
-        
-        yield return new WaitForSeconds(1);
-        dialogueStarted = false;
-        Debug.Log(dialogueStarted);
+        sentences = new Queue<string>();   
     }
 
-    IEnumerator SpawnRandomEvents()
-    {
-        yield return new WaitForSeconds(initialSpawn);
-
-        while (true)
-        {
-            SpawnRandomEvent();
-
-            float delay = Random.Range(minSpawnDelay, maxSpawnDelay);
-            yield return new WaitForSeconds(delay);
-        }
-    }
-
-    
-
-    //Dialogue management Älä koske 
     public void StartDialogue (Dialogue dialogue)
     {
         Debug.Log("Starting dialogue with" +  dialogue.name);
@@ -159,6 +33,27 @@ public class DialogueManager : MonoBehaviour
         DisplayNextSentence();
     }
 
+
+
+    public void ButtonNextPage()
+    {
+        int totalpages = dialogueText.textInfo.pageCount;   
+
+        if (currentpage < totalpages)
+        {
+            currentpage++;
+            dialogueText.pageToDisplay++;
+        }
+    }
+    public void ButtonPrevPage()
+    {  
+        if (currentpage > 0)
+        {
+            currentpage--;
+            dialogueText.pageToDisplay--;
+        }
+    }
+   
     public void DisplayNextSentence ()
     {
         if (sentences.Count == 0)
@@ -167,12 +62,12 @@ public class DialogueManager : MonoBehaviour
             return;
         }
         string sentence = sentences.Dequeue();
-        StopCoroutine(nameof(TypeSentence));
+        StopAllCoroutines();
         StartCoroutine(TypeSentence(sentence));
        // dialogueText.text = sentence;
         Debug.Log(sentence);
     }
-    IEnumerator TypeSentence(string sentence)//Kirjoittaa kirjaimet per dialogi 
+    IEnumerator TypeSentence(string sentence)
     {
         dialogueText.text = "";
         foreach (char letter in sentence.ToCharArray())
@@ -183,158 +78,6 @@ public class DialogueManager : MonoBehaviour
     }
     void EndDialogue ()
     {
-        nameText.text = string.Empty;
-        dialogueText.text = string.Empty;
-        Debug.Log("End of the converstation.");
+        Debug.Log("End of the conversation.");
     }
-    //End of dialogue management
-
-    // functiot millä kutsutaan puhuja aikaisemmin annetuilla arvoilla
-    void TownGrowth(int dialogueNumber)
-    {
-        switch (dialogueNumber) //kyllä switch taas tosi hyvii
-        {
-            case 0:
-                townOfficial.GetComponent<DialogueTrigger>().TriggerDialogue();
-                dialogueStarted = false;
-                break;
-            case 1:
-                townOfficial.GetComponent<DialogueTrigger>().TriggerDialogue();//jotain taas sun dialogue 2 toiselle thresholdille
-                dialogueStarted = false;
-                break;
-                // ja niin edelleen
-        }
-    }
-    void FaithGrowth(int dialogueNumber)
-    {
-        switch (dialogueNumber) 
-        {
-            case 0:
-                //Kutsutaan puhuja gameobject
-                dialogueStarted = false;
-                break;
-            case 1:
-                //jotain taas sun dialogue 2 toiselle thresholdille
-                dialogueStarted = false;
-                break;
-                // ja niin edelleen
-        }
-    }
-    void moneyGrowth(int dialogueNumber)
-    {
-        switch (dialogueNumber) 
-        {
-            case 0:
-                moneyIncreace.GetComponent<DialogueTrigger>().TriggerDialogue();//Kutsutaan puhuja gameobject
-                dialogueStarted = false;
-                break;
-            case 1:
-                //jotain taas sun dialogue 2 toiselle thresholdille
-                dialogueStarted = false;
-                break;
-                // ja niin edelleen
-        }
-    }
-    void FoodGrowth(int dialogueNumber)
-    {
-        switch (dialogueNumber) 
-        {
-            case 0:
-                foodIncreace.GetComponent<DialogueTrigger>().TriggerDialogue();//Kutsutaan puhuja gameobject
-                dialogueStarted = false;
-                break;
-            case 1:
-                //jotain taas sun dialogue 2 toiselle thresholdille
-                dialogueStarted = false;
-                break;
-                // ja niin edelleen
-        }
-    }
-    void HousingGrowth(int dialogueNumber)
-    {
-        switch (dialogueNumber) 
-        {
-            case 0:
-                firstHouse.GetComponent<DialogueTrigger>().TriggerDialogue();//Kutsutaan puhuja gameobject
-                dialogueStarted = false;
-                break;
-            case 1:
-                //jotain taas sun dialogue 2 toiselle thresholdille
-                dialogueStarted = false;
-                break;
-                // ja niin edelleen
-        }
-    }
-    void MilitiaGrowth(int dialogueNumber)
-    {
-        switch (dialogueNumber) 
-        {
-            case 0:
-                firstMilitia.GetComponent<DialogueTrigger>().TriggerDialogue();//Kutsutaan puhuja gameobject
-                dialogueStarted = false;
-                break;
-            case 1:
-                //jotain taas sun dialogue 2 toiselle thresholdille
-                dialogueStarted = false;
-                break;
-                // ja niin edelleen
-        }
-    }
-    void HereticGrowth(int dialogueNumber)
-    {
-        switch (dialogueNumber) 
-        {
-            case 0:
-                firstHeretic.GetComponent<DialogueTrigger>().TriggerDialogue();//Kutsutaan puhuja gameobject
-                dialogueStarted = false;
-                break;
-            case 1:
-                //jotain taas sun dialogue 2 toiselle thresholdille
-                dialogueStarted = false;
-                break;
-                // ja niin edelleen
-        }
-    }
-
-    void SpawnRandomEvent()
-    {
-        int randomEvent = Random.Range(0, 5);
-        switch (randomEvent)
-        {
-            case 0:
-                plague.GetComponent<DialogueTrigger>().TriggerDialogue();//Kutsutaan puhuja gameobject
-                Debug.Log("Plague");
-                GlobalResources.populationCount -= GlobalResources.populationCount * 0.1f;
-               break;
-            case 1:
-                Fire.GetComponent<DialogueTrigger>().TriggerDialogue();//jotain taas sun dialogue 
-                Debug.Log("fire");
-                GlobalResources.housingCount -= 1; 
-                break;
-            case 2:
-                flood.GetComponent<DialogueTrigger>().TriggerDialogue();
-                GlobalResources.housingCount -= 1;
-                GlobalResources.foodCount -= 1;
-                Debug.Log("flood");
-                break;
-            case 3:
-                Beast.GetComponent<DialogueTrigger>().TriggerDialogue();
-                GlobalResources.populationCount -= 50;
-                Debug.Log("beast");
-                break;
-            case 4:
-                whatIsTheCharge.GetComponent<DialogueTrigger>().TriggerDialogue();
-                Debug.Log("What is the ...");
-                break;
-                //and so on
-
-
-
-                // ja niin edelleen
-        }
-    }
-
-
 }
-
-
