@@ -309,7 +309,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.4200227, g: 0.4245283, b: 0.40650588, a: 1}
+  m_Color: {r: 0.41298065, g: 0.4339623, b: 0.3500356, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -699,7 +699,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.4200227, g: 0.4245283, b: 0.40650588, a: 1}
+  m_Color: {r: 0.41298065, g: 0.4339623, b: 0.3500356, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1804,6 +1804,11 @@ MonoBehaviour:
   foodLevel: 0
   housingLevel: 0
   militiaLevel: 0
+  faithUpgradeButton: {fileID: 758412849}
+  populationUpgradeButton: {fileID: 655535630}
+  foodUpgradeButton: {fileID: 2140728600}
+  housingUpgradeButton: {fileID: 693683478}
+  militiaUpgradeButton: {fileID: 1645220844}
 --- !u!114 &655535630
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1843,7 +1848,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 786270105}
   m_OnClick:
     m_PersistentCalls:
@@ -1975,6 +1980,11 @@ MonoBehaviour:
   foodLevel: 0
   housingLevel: 0
   militiaLevel: 0
+  faithUpgradeButton: {fileID: 758412849}
+  populationUpgradeButton: {fileID: 655535630}
+  foodUpgradeButton: {fileID: 2140728600}
+  housingUpgradeButton: {fileID: 693683478}
+  militiaUpgradeButton: {fileID: 1645220844}
 --- !u!114 &693683478
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2014,7 +2024,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 1439990752}
   m_OnClick:
     m_PersistentCalls:
@@ -2108,7 +2118,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 90224114}
   m_OnClick:
     m_PersistentCalls:
@@ -2152,6 +2162,11 @@ MonoBehaviour:
   foodLevel: 0
   housingLevel: 0
   militiaLevel: 0
+  faithUpgradeButton: {fileID: 758412849}
+  populationUpgradeButton: {fileID: 655535630}
+  foodUpgradeButton: {fileID: 2140728600}
+  housingUpgradeButton: {fileID: 693683478}
+  militiaUpgradeButton: {fileID: 1645220844}
 --- !u!1 &786270103
 GameObject:
   m_ObjectHideFlags: 0
@@ -2205,7 +2220,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.4200227, g: 0.4245283, b: 0.40650588, a: 1}
+  m_Color: {r: 0.41298065, g: 0.4339623, b: 0.3500356, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3562,7 +3577,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.4200227, g: 0.4245283, b: 0.40650588, a: 1}
+  m_Color: {r: 0.41298065, g: 0.4339623, b: 0.3500356, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4680,7 +4695,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.4200227, g: 0.4245283, b: 0.40650588, a: 1}
+  m_Color: {r: 0.41298065, g: 0.4339623, b: 0.3500356, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4770,6 +4785,11 @@ MonoBehaviour:
   foodLevel: 0
   housingLevel: 0
   militiaLevel: 0
+  faithUpgradeButton: {fileID: 758412849}
+  populationUpgradeButton: {fileID: 655535630}
+  foodUpgradeButton: {fileID: 2140728600}
+  housingUpgradeButton: {fileID: 693683478}
+  militiaUpgradeButton: {fileID: 1645220844}
 --- !u!114 &1645220844
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4809,7 +4829,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 317924852}
   m_OnClick:
     m_PersistentCalls:
@@ -6643,6 +6663,11 @@ MonoBehaviour:
   foodLevel: 0
   housingLevel: 0
   militiaLevel: 0
+  faithUpgradeButton: {fileID: 758412849}
+  populationUpgradeButton: {fileID: 655535630}
+  foodUpgradeButton: {fileID: 2140728600}
+  housingUpgradeButton: {fileID: 693683478}
+  militiaUpgradeButton: {fileID: 1645220844}
 --- !u!114 &2140728600
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6682,7 +6707,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 1625523734}
   m_OnClick:
     m_PersistentCalls:

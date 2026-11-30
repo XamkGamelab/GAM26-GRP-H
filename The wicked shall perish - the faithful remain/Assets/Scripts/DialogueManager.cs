@@ -57,6 +57,9 @@ public class DialogueManager : MonoBehaviour
     bool dialogueStarted = false;//Onko dialogi jo käynnissä
 
     private Queue<string> sentences;
+    Queue<Dialogue> dialogueQueue = new Queue<Dialogue>();
+    bool dialogueRunning = false;
+    bool isTyping = false;
 
     void Start()
     {
@@ -123,9 +126,8 @@ public class DialogueManager : MonoBehaviour
     IEnumerator TriggerPause()//Jos tarvii pistää aikaa väliin
     {
         
-        yield return new WaitForSeconds(1);
-        dialogueStarted = false;
-        Debug.Log(dialogueStarted);
+        yield return new WaitForSeconds(10);
+        DisplayNextSentence();
     }
 
     IEnumerator SpawnRandomEvents()
@@ -141,26 +143,49 @@ public class DialogueManager : MonoBehaviour
         }
     }
 
-    
+
 
     //Dialogue management Älä koske 
-    public void StartDialogue (Dialogue dialogue)
+    
+
+    public void recieveDialogue(Dialogue dialogue)
     {
-        Debug.Log("Starting dialogue with" +  dialogue.name);
+        dialogueQueue.Enqueue(dialogue);
+
+        if (!dialogueRunning)
+        {
+            StartDialogue();
+        }
+    }
+
+    void StartDialogue()
+    {
+        if (dialogueQueue.Count == 0)
+        {
+            dialogueRunning = false;
+            return;
+        }
+
+        dialogueRunning = true;
+
+        Dialogue dialogue = dialogueQueue.Dequeue();
+
+        Debug.Log("Starting dialogue with " + dialogue.name);
 
         nameText.text = dialogue.name;
         sentences.Clear();
 
-        foreach (string sentence in dialogue.sentences) 
-        { 
-            sentences.Enqueue(sentence); 
+        foreach (string sentence in dialogue.sentences)
+        {
+            sentences.Enqueue(sentence);
         }
 
         DisplayNextSentence();
     }
 
-    public void DisplayNextSentence ()
+   public void DisplayNextSentence ()
     {
+        if (isTyping) return;
         if (sentences.Count == 0)
         {
             EndDialogue();
@@ -168,24 +193,32 @@ public class DialogueManager : MonoBehaviour
         }
         string sentence = sentences.Dequeue();
         StopCoroutine(nameof(TypeSentence));
+       
         StartCoroutine(TypeSentence(sentence));
        // dialogueText.text = sentence;
         Debug.Log(sentence);
     }
     IEnumerator TypeSentence(string sentence)//Kirjoittaa kirjaimet per dialogi 
     {
+        isTyping = true;
         dialogueText.text = "";
+        StartCoroutine(TriggerPause());
         foreach (char letter in sentence.ToCharArray())
         {
             dialogueText.text += letter;
             yield return null;
         }
+        isTyping = false;
     }
-    void EndDialogue ()
+    void EndDialogue()
     {
         nameText.text = string.Empty;
         dialogueText.text = string.Empty;
-        Debug.Log("End of the converstation.");
+
+        Debug.Log("End of the conversation.");
+
+        dialogueRunning = false;
+        StartDialogue();
     }
     //End of dialogue management
 
@@ -304,26 +337,28 @@ public class DialogueManager : MonoBehaviour
             case 0:
                 plague.GetComponent<DialogueTrigger>().TriggerDialogue();//Kutsutaan puhuja gameobject
                 Debug.Log("Plague");
-                GlobalResources.populationCount -= GlobalResources.populationCount * 0.1f;
-               break;
+                GlobalResources.populationCount -= Mathf.Round(GlobalResources.populationCount * Random.Range(0.3f, 0.7f));
+                break;
             case 1:
                 Fire.GetComponent<DialogueTrigger>().TriggerDialogue();//jotain taas sun dialogue 
                 Debug.Log("fire");
-                GlobalResources.housingCount -= 1; 
+                GlobalResources.housingCount -= Mathf.Round(GlobalResources.housingCount * Random.Range(0.2f, 0.6f));
+                GlobalResources.foodCount -= Mathf.Round(GlobalResources.foodCount * Random.Range(0.2f, 0.6f));
                 break;
             case 2:
                 flood.GetComponent<DialogueTrigger>().TriggerDialogue();
-                GlobalResources.housingCount -= 1;
-                GlobalResources.foodCount -= 1;
+                GlobalResources.housingCount -= Mathf.Round(GlobalResources.housingCount * Random.Range(0.2f, 0.6f));
+                GlobalResources.foodCount -= Mathf.Round(GlobalResources.foodCount * Random.Range(0.2f, 0.6f));
                 Debug.Log("flood");
                 break;
             case 3:
                 Beast.GetComponent<DialogueTrigger>().TriggerDialogue();
-                GlobalResources.populationCount -= 50;
+                GlobalResources.populationCount -= Mathf.Round(GlobalResources.populationCount * Random.Range(0.1f, 0.3f));
                 Debug.Log("beast");
                 break;
             case 4:
                 whatIsTheCharge.GetComponent<DialogueTrigger>().TriggerDialogue();
+                GlobalResources.faithCount -= Mathf.Round(GlobalResources.faithCount * Random.Range(0.1f, 0.8f));
                 Debug.Log("What is the ...");
                 break;
                 //and so on
