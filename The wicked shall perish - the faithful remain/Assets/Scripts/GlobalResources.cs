@@ -68,6 +68,7 @@ public class GlobalResources : MonoBehaviour
     //click variables
 
     public GameObject faithUpgrades;
+    public GameObject moneyUpgrades;
     public GameObject populationUpgrades;
     public GameObject foodUpgrades;
     public GameObject housingUpgrades;
@@ -117,6 +118,7 @@ public class GlobalResources : MonoBehaviour
 
         populationUpgradeLevel = populationUpgrades.GetComponent<Upgrades>().populationLevel;
         faithUpgradeLevel = faithUpgrades.GetComponent<Upgrades>().faithLevel;
+        moneyUpgradeLevel = moneyUpgrades.GetComponent<Upgrades>().moneyLevel;
         foodUpgradeLevel = foodUpgrades.GetComponent<Upgrades>().foodLevel;
         housingUpgradeLevel = housingUpgrades.GetComponent<Upgrades>().housingLevel;
         militiaUpgradeLevel = militiaUpgrades.GetComponent<Upgrades>().militiaLevel;
@@ -194,7 +196,7 @@ public class GlobalResources : MonoBehaviour
     public void MilitiaGen()
     {
         if (militiaUpgradeLevel < 1) return;
-        militiaCount += ((Mathf.Pow(militiaConstant, 1 + militiaUpgradeLevel)) * GrowthLimiter * ((foodCount + housingCount) /4)) * Time.deltaTime;
+        militiaCount += ((Mathf.Pow(militiaConstant, 1 + militiaUpgradeLevel)) * GrowthLimiter * ((foodCount + housingCount) /6)) * Time.deltaTime;
     }
 
     public void MilitiaBuy()

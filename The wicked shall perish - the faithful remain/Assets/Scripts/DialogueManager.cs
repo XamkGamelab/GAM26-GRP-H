@@ -50,6 +50,8 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] GameObject flood;
     [SerializeField] GameObject Beast;
     [SerializeField] GameObject whatIsTheCharge;
+    [SerializeField] GameObject raid;
+
 
     float initialSpawn = 30f;
     float minSpawnDelay = 20f;
@@ -331,7 +333,7 @@ public class DialogueManager : MonoBehaviour
 
     void SpawnRandomEvent()
     {
-        int randomEvent = Random.Range(0, 5);
+        int randomEvent = Random.Range(0, 6);
         switch (randomEvent)
         {
             case 0:
@@ -359,6 +361,11 @@ public class DialogueManager : MonoBehaviour
             case 4:
                 whatIsTheCharge.GetComponent<DialogueTrigger>().TriggerDialogue();
                 GlobalResources.faithCount -= Mathf.Round(GlobalResources.faithCount * Random.Range(0.1f, 0.8f));
+                Debug.Log("What is the ...");
+                break;
+            case 5:
+                raid.GetComponent<DialogueTrigger>().TriggerDialogue();
+                GlobalResources.moneyCount -= Mathf.Round(GlobalResources.moneyCount * Random.Range(0.1f, 0.8f));
                 Debug.Log("What is the ...");
                 break;
                 //and so on
