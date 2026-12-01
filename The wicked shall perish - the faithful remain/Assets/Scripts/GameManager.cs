@@ -4,9 +4,12 @@ using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
-    GlobalResources GlobalResources;
+    GlobalResources globalResources;
     public TextMeshProUGUI incomeText;
     [SerializeField] Upgrades[] upgrades;
+
+    
+    
 
     //float lastFaithValue = 0;
 
@@ -18,15 +21,12 @@ public class GameManager : MonoBehaviour
     
     void Update()
     {
+        
+        
         //IdleCalculate();
     }
 
-    void UpdateUI()
-    {
-
-    }
-    
-
+ 
     /*void IdleCalculate()
     {
         float sum = 0;
@@ -38,16 +38,16 @@ public class GameManager : MonoBehaviour
         lastFaithValue = sum;
     }*/
 
-    public bool PurchaseAction(int cost)
+    public bool PurchaseAction(float cost)
     {
         if (GlobalResources.faithCount >= cost)
         {
-            GlobalResources.faithCount -= cost;
+           GlobalResources.faithCount -= cost;
             return true;
         }
         return false;
     }
-    public bool PurchaseActionMoney(int cost)
+    public bool PurchaseActionMoney(float cost)
     {
         if (GlobalResources.moneyCount >= cost)
         {
@@ -56,4 +56,6 @@ public class GameManager : MonoBehaviour
         }
         return false;
     }
+
+   
 }

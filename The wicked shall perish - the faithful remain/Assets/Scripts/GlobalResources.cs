@@ -1,8 +1,9 @@
-using TMPro;
-using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 public class GlobalResources : MonoBehaviour
 {
@@ -36,10 +37,6 @@ public class GlobalResources : MonoBehaviour
     public TextMeshProUGUI militiaLabel;
     public TextMeshProUGUI hereticLabel;
 
-    //time check
-    [Header("TimeCheck")]
-    float nextTimeCheck = 1;
-
     //constant values for formulas
     [Header("Constants")]
     float FaithPerCitizen = 2;
@@ -47,7 +44,7 @@ public class GlobalResources : MonoBehaviour
     float populationConstant = 2;
     float foodConstant = 1;
     float housingConstant = 1;
-    float militiaConstant = 1;
+    float militiaConstant = 2;
     float HereticMultiplier = 0.1f;
 
     //upgrade values and other modifiers
@@ -64,20 +61,20 @@ public class GlobalResources : MonoBehaviour
     //buy variables
     [Header("Buy event values")]
     public float missionaryTrip = 1;
-    public float buyFood;
-    public float buyHousing;
-    public float buyMilitia;
+    public float buyFood = 1;
+    public float buyHousing = 1;
+    public float buyMilitia = 1;
 
     //click variables
 
     public GameObject faithUpgrades;
     public GameObject populationUpgrades;
+    public GameObject foodUpgrades;
+    public GameObject housingUpgrades;
+    public GameObject militiaUpgrades;
 
-    //Test variables
-    public float currentDisplayScore = 0;
-
-    
-    private void Start()
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatic()
     {
         faithCount = 0;
         populationCount = 0;
@@ -86,15 +83,29 @@ public class GlobalResources : MonoBehaviour
         housingCount = 0;
         militiaCount = 0;
         hereticCount = 0;
-        
-
-        faithUpgradeLevel = faithUpgrades.GetComponent<Upgrades>().faithLevel;
-        populationUpgradeLevel = populationUpgrades.GetComponent<Upgrades>().populationLevel;
 
     }
+
+    private void Start()
+    {
+
+        faithUpgradeLevel = faithUpgrades.GetComponent<Upgrades>().faithLevel;
+        militiaUpgradeLevel = militiaUpgrades.GetComponent<Upgrades>().militiaLevel;
+        populationUpgradeLevel = populationUpgrades.GetComponent<Upgrades>().populationLevel;
+        foodUpgradeLevel = foodUpgrades.GetComponent<Upgrades>().foodLevel;
+        housingUpgradeLevel = housingUpgrades.GetComponent<Upgrades>().housingLevel;
+
+    }
+
     private void Update()
     {
-        
+        faithCount = Mathf.Clamp(faithCount, 0, Mathf.Infinity);
+        moneyCount = Mathf.Clamp(moneyCount, 0, Mathf.Infinity);
+        populationCount = Mathf.Clamp(populationCount, 0, Mathf.Infinity);
+        foodCount = Mathf.Clamp(foodCount, 0, Mathf.Infinity);
+        housingCount = Mathf.Clamp(housingCount, 0, Mathf.Infinity);
+        militiaCount = Mathf.Clamp(militiaCount, 0, Mathf.Infinity);
+        hereticCount = Mathf.Clamp(hereticCount, 0, Mathf.Infinity);
 
         InternalFaith = faithCount;
         InternalMoney = moneyCount;
@@ -106,101 +117,63 @@ public class GlobalResources : MonoBehaviour
 
         populationUpgradeLevel = populationUpgrades.GetComponent<Upgrades>().populationLevel;
         faithUpgradeLevel = faithUpgrades.GetComponent<Upgrades>().faithLevel;
+        foodUpgradeLevel = foodUpgrades.GetComponent<Upgrades>().foodLevel;
+        housingUpgradeLevel = housingUpgrades.GetComponent<Upgrades>().housingLevel;
+        militiaUpgradeLevel = militiaUpgrades.GetComponent<Upgrades>().militiaLevel;
+
 
         UpdateUI();
-        
-        
 
-        if (nextTimeCheck < Time.timeSinceLevelLoad)
-        {
-            if(populationUpgradeLevel >= 1)
-            {
-                //currentDisplayScore = populationCount;
-                PopulationGen();
-                
-            }
-            if(foodUpgradeLevel >= 1)
-            {
-                FoodGen();
-            }
-            if(housingUpgradeLevel >= 1)
-            {
-                HousingGen();
-            }
-            if(militiaUpgradeLevel >= 1)
-            {
-                MilitiaGen();
-            }
-            else
-            {
-                FaithGen();
-                MoneyGen();
-                HereticGen();
-            }
-            
-           
-            nextTimeCheck = Time.timeSinceLevelLoad + 1f;
 
-        }
-
-        //
-        StartCoroutine(CountUpToTarget());
-        //
-
+        PopulationGen();
+        FaithGen();
+        MoneyGen();
+        FoodGen();
+        HousingGen();
+        MilitiaGen();
+        HereticGen();
 
     }
-    //
-    IEnumerator CountUpToTarget()
-    {
-        while (currentDisplayScore < populationCount)
-        {
-            currentDisplayScore += Time.deltaTime;
-            currentDisplayScore = Mathf.Clamp(currentDisplayScore, 0f, populationCount);
-            populationLabel.text = "Population: " + Mathf.RoundToInt(currentDisplayScore).ToString();
-            //populationLabel.text = "Population: " + currentDisplayScore;
-            yield return null;
-        }
-    }
-    //
-    
+
+
 
     public void UpdateUI()
     {
-        faithLabel.text = "Faith: " + Mathf.RoundToInt(faithCount).ToString();//"Faith: " + faithCount;
-        moneyLabel.text = "Money: " + Mathf.RoundToInt(moneyCount).ToString();//moneyCount;
-        //populationLabel.text = "Population: " + Mathf.RoundToInt(populationCount).ToString(); //populationCount;
-        foodLabel.text = "Food: " + Mathf.RoundToInt(foodCount).ToString(); //foodCount;
-        housingLabel.text = "Housing: " + Mathf.RoundToInt(housingCount).ToString(); //housingCount;
-        militiaLabel.text = "Militia: " + Mathf.RoundToInt(militiaCount).ToString();// militiaCount;
-        hereticLabel.text = "Heretics: " + Mathf.RoundToInt(hereticCount).ToString(); //hereticCount;
+        faithLabel.text = "Faith: " + Mathf.Round(faithCount).ToString();//"Faith: " + faithCount;
+        moneyLabel.text = "Money: " + Mathf.Round(moneyCount).ToString();//moneyCount;
+        populationLabel.text = "Population: " + Mathf.Round(populationCount).ToString(); //populationCount;
+        foodLabel.text = "Food: " + Mathf.Round(foodCount).ToString(); //foodCount;
+        housingLabel.text = "Housing: " + Mathf.Round(housingCount).ToString(); //housingCount;
+        militiaLabel.text = "Militia: " + Mathf.Round(militiaCount).ToString();// militiaCount;
+        hereticLabel.text = "Heretics: " + Mathf.Round(hereticCount).ToString(); //hereticCount;
 
     }
 
     public void PopulationGen()
     {
-        populationCount += (Mathf.Pow(populationConstant, 1 + populationUpgradeLevel)) * GrowthLimiter;
+        if (populationUpgradeLevel < 1) return;
+        populationCount += ((Mathf.Pow(populationConstant, 1 + populationUpgradeLevel)) * GrowthLimiter * ((foodCount + housingCount) / 2)) * Time.deltaTime;// tähän mukaan ne upgrade arvot
     }
-    public void PopulationClick()
+    public void PopulationClick()//The Button
     {
-        populationCount+= missionaryTrip;
+        populationCount += missionaryTrip;
     }
 
     public void FaithGen()
     {
-        //faithUpgradeLevel = upgrades.GetComponent<Upgrades>().faithLevel;
-        faithCount += (Mathf.Pow(FaithPerCitizen, 1 + faithUpgradeLevel) * populationCount) * GrowthLimiter;
-        faithCount -= hereticCount;
+        faithCount += ((Mathf.Pow(FaithPerCitizen, 1 + faithUpgradeLevel) * populationCount) * GrowthLimiter) * Time.deltaTime;
+        faithCount -= hereticCount * Time.deltaTime;
     }
 
     public void MoneyGen()
     {
-        moneyCount += (Mathf.Pow(MoneyPerCitizen, 1 + moneyUpgradeLevel) * populationCount) * GrowthLimiter;
+        moneyCount += ((Mathf.Pow(MoneyPerCitizen, 1 + moneyUpgradeLevel) * populationCount) * GrowthLimiter) * Time.deltaTime;
     }
 
     public void FoodGen()
     {
-        foodCount += Mathf.Pow(foodConstant, 1 + foodUpgradeLevel) * GrowthLimiter;
-        //foodCount++;
+        if (foodUpgradeLevel < 1) return;
+        foodCount += (Mathf.Pow(foodConstant, 1 + foodUpgradeLevel) * GrowthLimiter) * Time.deltaTime;
     }
 
     public void FoodBuy()
@@ -210,18 +183,27 @@ public class GlobalResources : MonoBehaviour
 
     public void HousingGen()
     {
-        housingCount += (Mathf.Pow(housingConstant, 1 + housingUpgradeLevel)) * GrowthLimiter;
+        if (housingUpgradeLevel < 1) return;
+        housingCount += ((Mathf.Pow(housingConstant, 1 + housingUpgradeLevel)) * GrowthLimiter) * Time.deltaTime;
     }
 
+    public void HouseBuy()
+    {
+        housingCount += buyHousing;
+    }
     public void MilitiaGen()
     {
-        militiaCount += (Mathf.Pow(militiaConstant, 1 + militiaUpgradeLevel)) * GrowthLimiter;
+        if (militiaUpgradeLevel < 1) return;
+        militiaCount += ((Mathf.Pow(militiaConstant, 1 + militiaUpgradeLevel)) * GrowthLimiter * ((foodCount + housingCount) /4)) * Time.deltaTime;
     }
 
+    public void MilitiaBuy()
+    {
+        militiaCount += buyMilitia;
+    }
     public void HereticGen()
     {
-        hereticCount = populationCount * HereticMultiplier;
-        hereticCount -= militiaCount;
+        float disciplineChambersUpgrade = 2;
+        hereticCount = (populationCount * HereticMultiplier) - (militiaCount * disciplineChambersUpgrade);
     }
-
 }
