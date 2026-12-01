@@ -38,7 +38,7 @@ public class GameManager : MonoBehaviour
         lastFaithValue = sum;
     }*/
 
-    public bool PurchaseAction(float cost)
+    public bool PurchaseActionFaith(float cost)
     {
         if (GlobalResources.faithCount >= cost)
         {
