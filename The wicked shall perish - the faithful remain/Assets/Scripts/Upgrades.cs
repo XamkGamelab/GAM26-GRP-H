@@ -16,9 +16,9 @@ public class Upgrades : MonoBehaviour
     public TextMeshProUGUI incomeInfoText;
 
     [Header("Generator values")]
-    private int populationStartPrice = 100;
-    private int faithStartPrice = 100;
-    private int moneyStartPrice = 100;
+    private int populationStartPrice = 10000;
+    private int faithStartPrice = 100000;
+    private int moneyStartPrice = 100000;
     private int foodStartPrice = 100;
     private int militiaStartPrice = 100;
     private int housingStartPrice = 100;

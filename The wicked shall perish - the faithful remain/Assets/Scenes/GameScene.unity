@@ -1468,7 +1468,6 @@ MonoBehaviour:
     sentences:
     - Greetings
     - The town has grown a significant amount
-    - congratulations
 --- !u!1 &476881127
 GameObject:
   m_ObjectHideFlags: 0
