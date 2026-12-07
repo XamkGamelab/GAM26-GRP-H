@@ -154,7 +154,7 @@ public class GlobalResources : MonoBehaviour
     public void PopulationGen()
     {
         if (populationUpgradeLevel < 1) return;
-        populationCount += ((Mathf.Pow(populationConstant, 1 + populationUpgradeLevel)) * GrowthLimiter * ((foodCount + housingCount) / 2)) * Time.deltaTime;// tähän mukaan ne upgrade arvot
+        populationCount += ((Mathf.Pow(populationConstant, 1 + populationUpgradeLevel)) * GrowthLimiter * ((foodCount + housingCount) / 2)) * Time.deltaTime;// tï¿½hï¿½n mukaan ne upgrade arvot
     }
     public void PopulationClick()//The Button
     {
