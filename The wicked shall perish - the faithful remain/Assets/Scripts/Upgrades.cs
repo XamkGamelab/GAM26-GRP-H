@@ -263,37 +263,37 @@ public class Upgrades : MonoBehaviour
         switch (upgradeID)
         {
             case 0:
-                faithPriceText.text = "Cost: " + CalculateFaithPrice().ToString();
+                faithPriceText.text = "Cost Faith: " + CalculateFaithPrice().ToString();
                 incomeInfoText.text = "Level: " + faithLevel.ToString();
                 
                 break;
 
             case 1:
-                populationPriceText.text = "Cost: " + CalculatePopulationPrice().ToString();
+                populationPriceText.text = "Cost Faith: " + CalculatePopulationPrice().ToString();
                 incomeInfoText.text = "Level: " + populationLevel.ToString();
                
                 break;
 
             case 2:
-                militiaPriceText.text = "Cost: " + CalculateMilitiaPrice().ToString();
+                militiaPriceText.text = "Cost Faith & Money: " + CalculateMilitiaPrice().ToString();
                 incomeInfoText.text = "Level: " + militiaLevel.ToString();
                 
                 break;
 
             case 3:
-                foodPriceText.text = "Cost: " + CalculateFoodPrice().ToString();
+                foodPriceText.text = "Cost Faith & Money: " + CalculateFoodPrice().ToString();
                 incomeInfoText.text = "Level: " + foodLevel.ToString();
                 
                 break;
 
             case 4:
-                housingPriceText.text = "Cost: " + CalculateHousingPrice().ToString();
+                housingPriceText.text = "Cost Faith & Money: " + CalculateHousingPrice().ToString();
                 incomeInfoText.text = "Level: " + housingLevel.ToString();
                
                 break;
 
             case 5:
-                moneyPriceText.text = "Cost: " + CalculateMoneyPrice().ToString();
+                moneyPriceText.text = "Cost Faith: " + CalculateMoneyPrice().ToString();
                 incomeInfoText.text = "Level: " + moneyLevel.ToString();
                 break;
 
