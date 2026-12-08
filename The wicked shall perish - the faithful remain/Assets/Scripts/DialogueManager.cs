@@ -20,13 +20,13 @@ public class DialogueManager : MonoBehaviour
     int nextHereticDialogue = 0;
 
 
-    float[] dialogueThreshold = { 100f, 1000f, 100000f, 100000000f }; // esimerkkej‰, on siis lista asioist, jokasel floatil on oma int eli 100f on 0, 1000f on 1, ja niin edelleen
+    float[] dialogueThreshold = { 100f, 1000f, 100000f, 100000000f }; // esimerkkej√§, on siis lista asioist, jokasel floatil on oma int eli 100f on 0, 1000f on 1, ja niin edelleen
     float[] dialogueFaithThreshold = { 100f, 1000f, 100000f, 100000000f };
     float[] dialogueMoneyThreshold = { 100f, 1000f, 100000f, 100000000f };
-    float[] dialogueFoodThreshold = { 100f, 1000f, 100000f, 100000000f };
-    float[] dialogueHousingThreshold = { 1f, 100f, 1000f, 100000f, 100000000f };
-    float[] dialogueMilitiaThreshold = { 1f, 100f, 1000f, 100000f, 100000000f };
-    float[] dialogueHereticThreshold = { 1f, 100f, 1000f, 100000f, 100000000f };
+    float[] dialogueFoodThreshold = { 1f, 2f, 3f, 4f, 5f, 6f, 7f, 8f, 9f, 10f, 100f, 1000f, 100000f, 100000000f };
+    float[] dialogueHousingThreshold = { 1f, 2f, 3f, 4f, 5f, 6f, 7f, 8f, 9f, 10f, 100f, 1000f, 100000f, 100000000f };
+    float[] dialogueMilitiaThreshold = { 1f, 2f, 3f, 4f, 5f, 6f, 7f, 8f, 9f, 10f, 100f, 1000f, 100000f, 100000000f };
+    float[] dialogueHereticThreshold = { 1f,  100f, 1000f, 100000f, 100000000f };
 
     
     //Scriptit
@@ -39,6 +39,9 @@ public class DialogueManager : MonoBehaviour
     public GameObject firstHeretic;
     public GameObject firstMilitia;
 
+    [Header("Speakers buy upgrade")]
+    public GameObject newHouse;
+
     [Header("Speakers increace value")]
     public GameObject hereticIncreace;
     public GameObject foodIncreace;
@@ -50,11 +53,13 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] GameObject flood;
     [SerializeField] GameObject Beast;
     [SerializeField] GameObject whatIsTheCharge;
+    [SerializeField] GameObject raid;
+
 
     float initialSpawn = 30f;
     float minSpawnDelay = 20f;
     float maxSpawnDelay = 80f;
-    bool dialogueStarted = false;//Onko dialogi jo k‰ynniss‰
+    bool dialogueStarted = false;//Onko dialogi jo k√§ynniss√§
 
     private Queue<string> sentences;
     Queue<Dialogue> dialogueQueue = new Queue<Dialogue>();
@@ -83,50 +88,50 @@ public class DialogueManager : MonoBehaviour
         if (GlobalResources.faithCount >= dialogueFaithThreshold[nextFaithDialogue] && !dialogueStarted && nextFaithDialogue < dialogueFaithThreshold.Length)
         {
             dialogueStarted = true;
-            FaithGrowth(nextFaithDialogue);// functio mik‰ tapahtuu kun t‰‰ kutsutaan
+            FaithGrowth(nextFaithDialogue);// functio mik√§ tapahtuu kun t√§√§ kutsutaan
             nextFaithDialogue++;
         }
         //Rahan kasvu
         if (GlobalResources.moneyCount >= dialogueMoneyThreshold[nextMoneyDialogue] && !dialogueStarted && nextMoneyDialogue < dialogueMoneyThreshold.Length)
         {
             dialogueStarted = true;
-            moneyGrowth(nextMoneyDialogue);// functio mik‰ tapahtuu kun t‰‰ kutsutaan
+            moneyGrowth(nextMoneyDialogue);// functio mik√§ tapahtuu kun t√§√§ kutsutaan
             nextMoneyDialogue++;
         }
         //Ruoka kasvu
         if (GlobalResources.foodCount >= dialogueFoodThreshold[nextFoodDialogue] && !dialogueStarted && nextFoodDialogue < dialogueFoodThreshold.Length)
         {
             dialogueStarted = true;
-            FoodGrowth(nextFoodDialogue);// functio mik‰ tapahtuu kun t‰‰ kutsutaan
+            FoodGrowth(nextFoodDialogue);// functio mik√§ tapahtuu kun t√§√§ kutsutaan
             nextFoodDialogue++;
         }
         //Talot kasvaa
         if (GlobalResources.housingCount >= dialogueHousingThreshold[nextHousingDialogue] && !dialogueStarted && nextHousingDialogue < dialogueHousingThreshold.Length)
         {
             dialogueStarted = true;
-            HousingGrowth(nextHousingDialogue);// functio mik‰ tapahtuu kun t‰‰ kutsutaan
+            HousingGrowth(nextHousingDialogue);// functio mik√§ tapahtuu kun t√§√§ kutsutaan
             nextHousingDialogue++;
         }
         //Militia kasvu
         if (GlobalResources.militiaCount >= dialogueMilitiaThreshold[nextMilitiaDialogue] && !dialogueStarted && nextMilitiaDialogue < dialogueMilitiaThreshold.Length)
         {
             dialogueStarted = true;
-            MilitiaGrowth(nextMilitiaDialogue);// functio mik‰ tapahtuu kun t‰‰ kutsutaan
+            MilitiaGrowth(nextMilitiaDialogue);// functio mik√§ tapahtuu kun t√§√§ kutsutaan
             nextMilitiaDialogue++;
         }
         //Heretic kasvu
         if (GlobalResources.hereticCount >= dialogueHereticThreshold[nextHereticDialogue] && !dialogueStarted && nextHereticDialogue < dialogueHereticThreshold.Length)
         {
             dialogueStarted = true;
-            HereticGrowth(nextHereticDialogue);// functio mik‰ tapahtuu kun t‰‰ kutsutaan
+            HereticGrowth(nextHereticDialogue);// functio mik√§ tapahtuu kun t√§√§ kutsutaan
             nextHereticDialogue++;
         }
 
     }
-    IEnumerator TriggerPause()//Jos tarvii pist‰‰ aikaa v‰liin
+    IEnumerator TriggerPause()//Jos tarvii pist√§√§ aikaa v√§liin
     {
         
-        yield return new WaitForSeconds(10);
+        yield return new WaitForSeconds(6);
         DisplayNextSentence();
     }
 
@@ -145,7 +150,7 @@ public class DialogueManager : MonoBehaviour
 
 
 
-    //Dialogue management ƒl‰ koske 
+    //Dialogue management √§l√§ koske 
     
 
     public void recieveDialogue(Dialogue dialogue)
@@ -222,10 +227,10 @@ public class DialogueManager : MonoBehaviour
     }
     //End of dialogue management
 
-    // functiot mill‰ kutsutaan puhuja aikaisemmin annetuilla arvoilla
+    // functiot mill√§ kutsutaan puhuja aikaisemmin annetuilla arvoilla
     void TownGrowth(int dialogueNumber)
     {
-        switch (dialogueNumber) //kyll‰ switch taas tosi hyvii
+        switch (dialogueNumber) //kyll√§ switch taas tosi hyvii
         {
             case 0:
                 townOfficial.GetComponent<DialogueTrigger>().TriggerDialogue();
@@ -292,7 +297,39 @@ public class DialogueManager : MonoBehaviour
                 dialogueStarted = false;
                 break;
             case 1:
-                //jotain taas sun dialogue 2 toiselle thresholdille
+                newHouse.GetComponent<DialogueTrigger>().TriggerDialogue();//jotain taas sun dialogue 2 toiselle thresholdille
+                dialogueStarted = false;
+                break;
+            case 2:
+                firstHouse.GetComponent<DialogueTrigger>().TriggerDialogue();
+                dialogueStarted = false;
+                break;
+            case 3:
+                firstHouse.GetComponent<DialogueTrigger>().TriggerDialogue();
+                dialogueStarted = false;
+                break;
+            case 4:
+                newHouse.GetComponent<DialogueTrigger>().TriggerDialogue();
+                dialogueStarted = false;
+                break;
+            case 5:
+                firstHouse.GetComponent<DialogueTrigger>().TriggerDialogue();
+                dialogueStarted = false;
+                break;
+            case 6:
+                newHouse.GetComponent<DialogueTrigger>().TriggerDialogue();
+                dialogueStarted = false;
+                break;
+            case 7:
+                firstHouse.GetComponent<DialogueTrigger>().TriggerDialogue();
+                dialogueStarted = false;
+                break;
+            case 8:
+                firstHouse.GetComponent<DialogueTrigger>().TriggerDialogue();
+                dialogueStarted = false;
+                break;
+            case 9:
+                newHouse.GetComponent<DialogueTrigger>().TriggerDialogue();
                 dialogueStarted = false;
                 break;
                 // ja niin edelleen
@@ -307,7 +344,11 @@ public class DialogueManager : MonoBehaviour
                 dialogueStarted = false;
                 break;
             case 1:
-                //jotain taas sun dialogue 2 toiselle thresholdille
+                firstMilitia.GetComponent<DialogueTrigger>().TriggerDialogue();//jotain taas sun dialogue 2 toiselle thresholdille
+                dialogueStarted = false;
+                break;
+            case 2:
+                firstMilitia.GetComponent<DialogueTrigger>().TriggerDialogue();//Kutsutaan puhuja gameobject
                 dialogueStarted = false;
                 break;
                 // ja niin edelleen
@@ -331,32 +372,48 @@ public class DialogueManager : MonoBehaviour
 
     void SpawnRandomEvent()
     {
-        int randomEvent = Random.Range(0, 5);
+        int randomEvent = Random.Range(0, 11);
         switch (randomEvent)
         {
+            //Rutto
             case 0:
+            case 1:
                 plague.GetComponent<DialogueTrigger>().TriggerDialogue();//Kutsutaan puhuja gameobject
                 Debug.Log("Plague");
                 GlobalResources.populationCount -= Mathf.Round(GlobalResources.populationCount * Random.Range(0.3f, 0.7f));
                 break;
-            case 1:
+                //Tulipalo
+            case 2:
+            case 3:
                 Fire.GetComponent<DialogueTrigger>().TriggerDialogue();//jotain taas sun dialogue 
                 Debug.Log("fire");
                 GlobalResources.housingCount -= Mathf.Round(GlobalResources.housingCount * Random.Range(0.2f, 0.6f));
                 GlobalResources.foodCount -= Mathf.Round(GlobalResources.foodCount * Random.Range(0.2f, 0.6f));
                 break;
-            case 2:
+                //Tulva
+            case 4:
+            case 5:
                 flood.GetComponent<DialogueTrigger>().TriggerDialogue();
                 GlobalResources.housingCount -= Mathf.Round(GlobalResources.housingCount * Random.Range(0.2f, 0.6f));
                 GlobalResources.foodCount -= Mathf.Round(GlobalResources.foodCount * Random.Range(0.2f, 0.6f));
                 Debug.Log("flood");
                 break;
-            case 3:
+                //Peto on irti
+            case 6:
+            case 7:
                 Beast.GetComponent<DialogueTrigger>().TriggerDialogue();
                 GlobalResources.populationCount -= Mathf.Round(GlobalResources.populationCount * Random.Range(0.1f, 0.3f));
                 Debug.Log("beast");
                 break;
-            case 4:
+            //Ry√∂st√∂retki
+            case 8:
+            case 9:
+                raid.GetComponent<DialogueTrigger>().TriggerDialogue();
+                GlobalResources.moneyCount -= Mathf.Round(GlobalResources.moneyCount * Random.Range(0.1f, 0.8f));
+                Debug.Log("What is the ...");
+                break;
+                
+            case 10:
                 whatIsTheCharge.GetComponent<DialogueTrigger>().TriggerDialogue();
                 GlobalResources.faithCount -= Mathf.Round(GlobalResources.faithCount * Random.Range(0.1f, 0.8f));
                 Debug.Log("What is the ...");
