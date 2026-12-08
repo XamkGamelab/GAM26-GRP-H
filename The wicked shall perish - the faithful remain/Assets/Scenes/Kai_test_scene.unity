@@ -1553,21 +1553,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bca74affde3e72d44a7c7c5a0be32210, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Upgrades
-  faithPriceText: {fileID: 0}
   populationPriceText: {fileID: 0}
+  faithPriceText: {fileID: 0}
+  moneyPriceText: {fileID: 0}
   foodPriceText: {fileID: 0}
   housingPriceText: {fileID: 0}
   militiaPriceText: {fileID: 0}
   incomeInfoText: {fileID: 335414668}
-  upgradePriceMultiplier: 1.15
   gameManager: {fileID: 497808517}
   globalResources: {fileID: 0}
-  level: 0
-  faithLevel: 0
   populationLevel: 0
+  faithLevel: 0
+  moneyLevel: 0
   foodLevel: 0
   housingLevel: 0
   militiaLevel: 0
+  populationUpgradeButton: {fileID: 0}
+  faithUpgradeButton: {fileID: 0}
+  moneyUpgradeButton: {fileID: 0}
+  foodUpgradeButton: {fileID: 0}
+  housingUpgradeButton: {fileID: 0}
+  militiaUpgradeButton: {fileID: 0}
 --- !u!114 &378318523
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3110,6 +3116,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
   nameText: {fileID: 1038807064056531013}
   dialogueText: {fileID: 6566992918927811810}
+  townOfficial: {fileID: 0}
+  firstHouse: {fileID: 0}
+  firstHeretic: {fileID: 0}
+  firstMilitia: {fileID: 0}
+  newHouse: {fileID: 0}
+  hereticIncreace: {fileID: 0}
+  foodIncreace: {fileID: 0}
+  moneyIncreace: {fileID: 0}
+  plague: {fileID: 0}
+  Fire: {fileID: 0}
+  flood: {fileID: 0}
+  Beast: {fileID: 0}
+  whatIsTheCharge: {fileID: 0}
+  raid: {fileID: 0}
 --- !u!4 &826839608
 Transform:
   m_ObjectHideFlags: 0
@@ -6189,21 +6209,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bca74affde3e72d44a7c7c5a0be32210, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Upgrades
-  faithPriceText: {fileID: 595083027}
   populationPriceText: {fileID: 377572562}
+  faithPriceText: {fileID: 595083027}
+  moneyPriceText: {fileID: 0}
   foodPriceText: {fileID: 0}
   housingPriceText: {fileID: 0}
   militiaPriceText: {fileID: 243443450}
   incomeInfoText: {fileID: 2119025217}
-  upgradePriceMultiplier: 0.1
   gameManager: {fileID: 497808517}
   globalResources: {fileID: 0}
-  level: 0
-  faithLevel: 0
   populationLevel: 0
+  faithLevel: 0
+  moneyLevel: 0
   foodLevel: 0
   housingLevel: 0
   militiaLevel: 0
+  populationUpgradeButton: {fileID: 0}
+  faithUpgradeButton: {fileID: 0}
+  moneyUpgradeButton: {fileID: 0}
+  foodUpgradeButton: {fileID: 0}
+  housingUpgradeButton: {fileID: 0}
+  militiaUpgradeButton: {fileID: 0}
 --- !u!114 &1370496112
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6290,21 +6316,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bca74affde3e72d44a7c7c5a0be32210, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Upgrades
-  faithPriceText: {fileID: 595083027}
   populationPriceText: {fileID: 377572562}
+  faithPriceText: {fileID: 595083027}
+  moneyPriceText: {fileID: 0}
   foodPriceText: {fileID: 0}
   housingPriceText: {fileID: 0}
   militiaPriceText: {fileID: 243443450}
   incomeInfoText: {fileID: 1443074038}
-  upgradePriceMultiplier: 0.1
   gameManager: {fileID: 497808517}
   globalResources: {fileID: 0}
-  level: 0
-  faithLevel: 0
   populationLevel: 0
+  faithLevel: 0
+  moneyLevel: 0
   foodLevel: 0
   housingLevel: 0
   militiaLevel: 0
+  populationUpgradeButton: {fileID: 0}
+  faithUpgradeButton: {fileID: 0}
+  moneyUpgradeButton: {fileID: 0}
+  foodUpgradeButton: {fileID: 0}
+  housingUpgradeButton: {fileID: 0}
+  militiaUpgradeButton: {fileID: 0}
 --- !u!114 &1387841618
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8381,21 +8413,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bca74affde3e72d44a7c7c5a0be32210, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Upgrades
-  faithPriceText: {fileID: 595083027}
   populationPriceText: {fileID: 243443450}
+  faithPriceText: {fileID: 595083027}
+  moneyPriceText: {fileID: 0}
   foodPriceText: {fileID: 0}
   housingPriceText: {fileID: 0}
   militiaPriceText: {fileID: 243443450}
   incomeInfoText: {fileID: 1818265736}
-  upgradePriceMultiplier: 0.1
   gameManager: {fileID: 497808517}
   globalResources: {fileID: 0}
-  level: 0
-  faithLevel: 0
   populationLevel: 0
+  faithLevel: 0
+  moneyLevel: 0
   foodLevel: 0
   housingLevel: 0
   militiaLevel: 0
+  populationUpgradeButton: {fileID: 0}
+  faithUpgradeButton: {fileID: 0}
+  moneyUpgradeButton: {fileID: 0}
+  foodUpgradeButton: {fileID: 0}
+  housingUpgradeButton: {fileID: 0}
+  militiaUpgradeButton: {fileID: 0}
 --- !u!114 &2015878875
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8543,21 +8581,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bca74affde3e72d44a7c7c5a0be32210, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Upgrades
-  faithPriceText: {fileID: 0}
   populationPriceText: {fileID: 0}
+  faithPriceText: {fileID: 0}
+  moneyPriceText: {fileID: 0}
   foodPriceText: {fileID: 0}
   housingPriceText: {fileID: 0}
   militiaPriceText: {fileID: 0}
   incomeInfoText: {fileID: 1356630582}
-  upgradePriceMultiplier: 1.15
   gameManager: {fileID: 497808517}
   globalResources: {fileID: 0}
-  level: 0
-  faithLevel: 0
   populationLevel: 0
+  faithLevel: 0
+  moneyLevel: 0
   foodLevel: 0
   housingLevel: 0
   militiaLevel: 0
+  populationUpgradeButton: {fileID: 0}
+  faithUpgradeButton: {fileID: 0}
+  moneyUpgradeButton: {fileID: 0}
+  foodUpgradeButton: {fileID: 0}
+  housingUpgradeButton: {fileID: 0}
+  militiaUpgradeButton: {fileID: 0}
 --- !u!114 &2027353360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8942,11 +8986,11 @@ MonoBehaviour:
   buyHousing: 0
   buyMilitia: 0
   faithUpgrades: {fileID: 1387841616}
+  moneyUpgrades: {fileID: 0}
   populationUpgrades: {fileID: 1370496109}
   foodUpgrades: {fileID: 0}
   housingUpgrades: {fileID: 0}
   militiaUpgrades: {fileID: 0}
-  currentDisplayScore: 0
 --- !u!4 &2103274986
 Transform:
   m_ObjectHideFlags: 0
@@ -11285,8 +11329,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'very important stuff to say adhasodhasi adoshodhshdoahd  dasiohhhaodhioaddi iiiiiiiiiiiiiiiiiiiiiiiiiii adhoaishd h dhoidshdih aonh oh ho ihoidhoa oh ohod haodh oishdoihsdo hodh ohdo ahdoh oidho hsdo hadoh nhohdoha oi  o ho iho iho hoihioh oi hi ho ih  h oih h oh very important stuff to say adhasodhasi adoshodhshdoahd  dasiohhhaodhioaddi iiiiiiiiiiiiiiiiiiiiiiiiiii adhoaishd h dhoidshdih aonh oh ho ihoidhoa oh ohod haodh oishdoihsdo hodh ohdo ahdoh oidho hsdo hadoh nhohdoha oi  o ho iho iho hoihioh oi hi ho ih  h oih h oh  very important stuff to say adhasodhasi adoshodhshdoahd  dasiohhhaodhioaddi iiiiiiiiiiiiiiiiiiiiiiiiiii adhoaishd h dhoidshdih aonh oh ho ihoidhoa oh ohod haodh oishdoihsdo hodh ohdo ahdoh oidho hsdo hadoh nhohdoha oi  o ho iho iho hoihioh oi hi ho ih  h oih h oh  very important stuff to say adhasodhasi adoshodhshdoahd  dasiohhhaodhioaddi iiiiiiiiiiiiiiiiiiiiiiiiiii adhoaishd h dhoidshdih aonh oh ho ihoidhoa oh ohod haodh oishdoihsdo hodh ohdo ahdoh oidho hsdo hadoh nhohdoha oi  o ho iho iho hoihioh oi hi ho ih  h oih h oh  very important stuff to say adhasodhasi adoshodhshdoahd  dasiohhhaodhioaddi iiiiiiiiiiiiiiiiiiiiiiiiiii adhoaishd h dhoidshdih aonh oh ho ihoidhoa oh ohod haodh oishdoihsdo hodh ohdo ahdoh oidho hsdo hadoh nhohdoha oi  o ho iho iho hoihioh oi hi ho ih  h oih h oh very important stuff to say adhasodhasi adoshodhshdoahd  dasiohhhaodhioaddi iiiiiiiiiiiiiiiiiiiiiiiiiii adhoaishd h dhoidshdih aonh oh ho ihoidhoa oh ohod haodh oishdoihsdo hodh ohdo ahdoh oidho hsdo hadoh nhohdoha oi  o ho iho iho hoihioh oi hi ho ih  h oih h oh  very important stuff to say adhasodhasi adoshodhshdoahd  dasiohhhaodhioaddi iiiiiiiiiiiiiiiiiiiiiiiiiii adhoaishd h dhoidshdih aonh oh ho ihoidhoa oh ohod haodh oishdoihsdo hodh ohdo ahdoh oidho hsdo hadoh nhohdoha oi  o ho iho iho hoihioh oi hi ho ih  h oih h oh  very important stuff to say adhasodhasi adoshodhshdoahd  dasiohhhaodhioaddi iiiiiiiiiiiiiiiiiiiiiiiiiii adhoaishd h dhoidshdih aonh oh ho ihoidhoa oh ohod haodh oishdoihsdo hodh ohdo ahdoh oidho hsdo hadoh nhohdoha oi  o ho iho iho hoihioh oi hi ho ih  h oih h oh   very important stuff to say adhasodhasi adoshodhshdoahd  dasiohhhaodhioaddi iiiiiiiiiiiiiiiiiiiiiiiiiii adhoaishd h dhoidshdih aonh oh ho ihoidhoa oh ohod haodh oishdoihsdo hodh ohdo ahdoh oidho hsdo hadoh nhohdoha oi  o ho iho iho hoihioh oi hi ho ih  h oih h oh very important stuff to say adhasodhasi adoshodhshdoahd  dasiohhhaodhioaddi iiiiiiiiiiiiiiiiiiiiiiiiiii adhoaishd h dhoidshdih aonh oh ho ihoidhoa oh ohod haodh oishdoihsdo hodh ohdo ahdoh oidho hsdo hadoh nhohdoha oi  o ho iho iho hoihioh oi hi ho ih  h oih h oh  very important stuff to say adhasodhasi adoshodhshdoahd  dasiohhhaodhioaddi iiiiiiiiiiiiiiiiiiiiiiiiiii adhoaishd h dhoidshdih aonh oh ho ihoidhoa oh ohod haodh oishdoihsdo hodh ohdo ahdoh oidho hsdo hadoh nhohdoha oi  o ho iho iho hoihioh oi hi ho ih  h oih h oh  very important stuff to say adhasodhasi adoshodhshdoahd  dasiohhhaodhioaddi iiiiiiiiiiiiiiiiiiiiiiiiiii adhoaishd h dhoidshdih aonh oh ho ihoidhoa oh ohod haodh oishdoihsdo hodh ohdo ahdoh oidho hsdo hadoh nhohdoha oi  o ho iho iho hoihioh oi hi ho ih  h oih h oh    '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 33ce9c167e6f9c742b9088ed4edbfe4f, type: 2}
+  m_sharedMaterial: {fileID: -2964082779119678218, guid: 33ce9c167e6f9c742b9088ed4edbfe4f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -11491,11 +11535,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MapChanger
   map: {fileID: 6921615949141669128}
   images:
-  - {fileID: -7569052762182427459, guid: 6d3d85fc423d51f4cb1f0cfb0816611c, type: 3}
+  - {fileID: 21300000, guid: 6d3d85fc423d51f4cb1f0cfb0816611c, type: 3}
   - {fileID: 21300000, guid: 5f04578b1c408564e984a8432044f9b7, type: 3}
   - {fileID: 21300000, guid: 3034997818a87dc4f9d0b20a27463209, type: 3}
   - {fileID: 21300000, guid: 7527d05c8a80c6542b10369b9538670d, type: 3}
-  - {fileID: 21300000, guid: 8cb00b9326ac148448187edd50e3d518, type: 3}
 --- !u!1 &7215348190336205664
 GameObject:
   m_ObjectHideFlags: 0
