@@ -376,16 +376,16 @@ public class DialogueManager : MonoBehaviour
 			//Rutto
 			case 0:
 			case 1:
-				AudioManager.Instance.PlaySFX("EventPlague");
 				Plague.GetComponent<DialogueTrigger>().TriggerDialogue();//Kutsutaan puhuja gameobject
+				AudioManager.Instance.PlaySFX("EventPlague");
 				Debug.Log("Plague");
 				GlobalResources.populationCount -= Mathf.Round(GlobalResources.populationCount * Random.Range(0.3f, 0.7f));
 				break;
 				//Tulipalo
 			case 2:
 			case 3:
-				AudioManager.Instance.PlaySFX("EventFire");
 				Fire.GetComponent<DialogueTrigger>().TriggerDialogue();//jotain taas sun dialogue 
+				AudioManager.Instance.PlaySFX("EventFire");
 				Debug.Log("fire");
 				GlobalResources.housingCount -= Mathf.Round(GlobalResources.housingCount * Random.Range(0.2f, 0.6f));
 				GlobalResources.foodCount -= Mathf.Round(GlobalResources.foodCount * Random.Range(0.2f, 0.6f));
@@ -393,8 +393,8 @@ public class DialogueManager : MonoBehaviour
 				//Tulva
 			case 4:
 			case 5:
-				AudioManager.Instance.PlaySFX("EventFlood");
 				Flood.GetComponent<DialogueTrigger>().TriggerDialogue();
+				AudioManager.Instance.PlaySFX("EventFlood");
 				GlobalResources.housingCount -= Mathf.Round(GlobalResources.housingCount * Random.Range(0.2f, 0.6f));
 				GlobalResources.foodCount -= Mathf.Round(GlobalResources.foodCount * Random.Range(0.2f, 0.6f));
 				Debug.Log("Flood");
@@ -402,23 +402,23 @@ public class DialogueManager : MonoBehaviour
 				//Peto on irti
 			case 6:
 			case 7:
-				AudioManager.Instance.PlaySFX("EventBeast");
 				Beast.GetComponent<DialogueTrigger>().TriggerDialogue();
+				AudioManager.Instance.PlaySFX("EventBeast");
 				GlobalResources.populationCount -= Mathf.Round(GlobalResources.populationCount * Random.Range(0.1f, 0.3f));
 				Debug.Log("beast");
 				break;
 			//Ryöstöretki
 			case 8:
 			case 9:
-				AudioManager.Instance.PlaySFX("EventRaid");
 				Raid.GetComponent<DialogueTrigger>().TriggerDialogue();
+				AudioManager.Instance.PlaySFX("EventRaid");
 				GlobalResources.moneyCount -= Mathf.Round(GlobalResources.moneyCount * Random.Range(0.1f, 0.8f));
 				Debug.Log("What is the ...");
 				break;
 				
 			case 10:
-				AudioManager.Instance.PlaySFX("EventCharge");
 				WhatIsTheCharge.GetComponent<DialogueTrigger>().TriggerDialogue();
+				AudioManager.Instance.PlaySFX("EventCharge");
 				GlobalResources.faithCount -= Mathf.Round(GlobalResources.faithCount * Random.Range(0.1f, 0.8f));
 				Debug.Log("What is the ...");
 				break;
