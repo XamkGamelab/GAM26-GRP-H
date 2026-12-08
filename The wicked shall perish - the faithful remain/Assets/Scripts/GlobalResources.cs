@@ -220,7 +220,9 @@ public void ResetData()
     public void MilitiaGen()
     {
         if (militiaUpgradeLevel < 1) return;
-        militiaCount += ((Mathf.Pow(militiaConstant, 1 + militiaUpgradeLevel)) * GrowthLimiter * ((foodCount + housingCount) /6)) * Time.deltaTime;
+        //militiaCount += ((Mathf.Pow(militiaConstant, 1 + militiaUpgradeLevel)) * GrowthLimiter * ((foodCount + housingCount) /6)) * Time.deltaTime;
+        //militiaCount += ((Mathf.Pow(militiaConstant, 1 + militiaUpgradeLevel))) * GrowthLimiter * hereticCount * Time.deltaTime;
+        militiaCount = hereticCount * (0.1f * militiaUpgradeLevel);
     }
 
     public void MilitiaBuy()

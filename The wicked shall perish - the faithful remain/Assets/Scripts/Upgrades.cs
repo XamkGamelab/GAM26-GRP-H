@@ -110,15 +110,16 @@ public class Upgrades : MonoBehaviour
         bool purchaseSuccessMoney = gameManager.PurchaseActionFaith(militiaPrice);
         if (purchaseSuccess && purchaseSuccessMoney)
         {
-            if (GlobalResources.militiaCount < 10)
+            /*if (GlobalResources.militiaCount < 10)
             {
                 globalResources.MilitiaBuy();
             }
             else
             {
                 militiaLevel++;
-            }
+            }*/
 
+            militiaLevel++;
             UpdateUI(2);
 
         }
@@ -191,15 +192,17 @@ public class Upgrades : MonoBehaviour
     float CalculateMilitiaPrice()
     {
         float militiaPrice;
-        if (GlobalResources.militiaCount < 10)
+        /*if (GlobalResources.militiaCount < 10)
         {
             militiaPrice = Mathf.Round(militiaStartPrice * (GlobalResources.militiaCount + 1));
         }
         else
         {
             militiaPrice = Mathf.Round(Mathf.Pow((militiaStartPrice), militiaLevel + 1) * upgradePriceMultiplier);
-        }
+        }*/
 
+
+        militiaPrice = Mathf.Round(Mathf.Pow((militiaStartPrice), militiaLevel + 1) * upgradePriceMultiplier);
         return militiaPrice;
     }
     float CalculateFoodPrice()
