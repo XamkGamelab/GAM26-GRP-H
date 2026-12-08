@@ -2,37 +2,48 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Assemblies;
 using UnityEngine.UI;
-using UnityEngine.UIElements;
+//using UnityEngine.UIElements;
 
 public class Upgrades : MonoBehaviour
 {
     [Header("Components")]
-    public TextMeshProUGUI faithPriceText;
     public TextMeshProUGUI populationPriceText;
+    public TextMeshProUGUI faithPriceText;
+    public TextMeshProUGUI moneyPriceText;
     public TextMeshProUGUI foodPriceText;
     public TextMeshProUGUI housingPriceText;
     public TextMeshProUGUI militiaPriceText;
     public TextMeshProUGUI incomeInfoText;
 
     [Header("Generator values")]
-    private int startPrice = 100;
-    private int populationStartPrice = 100;
+    private int populationStartPrice = 10000;
+    private int faithStartPrice = 100000;
+    private int moneyStartPrice = 100000;
     private int foodStartPrice = 100;
     private int militiaStartPrice = 100;
     private int housingStartPrice = 100;
-    public float upgradePriceMultiplier;
+
+    private float upgradePriceMultiplier = 1f;
    
     //public float FaithPerUpgrade = 0.1f;
 
     [Header("Managers")]
     public GameManager gameManager;
     public GlobalResources globalResources;
-    public int level = 0;
-    public int faithLevel = 0;
+
     public int populationLevel = 0;
+    public int faithLevel = 0;
+    public int moneyLevel = 0;
     public int foodLevel = 0;
     public int housingLevel = 0;
     public int militiaLevel = 0;
+
+    public Button populationUpgradeButton;
+    public Button faithUpgradeButton;
+    public Button moneyUpgradeButton;
+    public Button foodUpgradeButton;
+    public Button housingUpgradeButton;
+    public Button militiaUpgradeButton;
 
     private void Start()
     {
@@ -41,30 +52,49 @@ public class Upgrades : MonoBehaviour
         UpdateUI(2);
         UpdateUI(3);
         UpdateUI(4);
+        UpdateUI(5);
+        UpdateButtonUI();
     }
 
     void Update()
     {
-        //UpdateUI();
+
+        UpdateButtonUI();
 
     }
+
+   
     public void ClickFaithUpgrade()
     {
-        int faithPrice = CalculateFaithPrice();
+        float faithPrice = CalculateFaithPrice();
 
-        bool purchaseSuccess = gameManager.PurchaseAction(faithPrice);
+        bool purchaseSuccess = gameManager.PurchaseActionFaith(faithPrice);
         if (purchaseSuccess)
         {
+            
             faithLevel++;
             UpdateUI(0);
         }
     }
 
+    public void ClickMoneyUpgrade()
+    {
+        float moneyPrice = CalculateMoneyPrice();
+
+        bool purchaseSuccessFaith = gameManager.PurchaseActionFaith(moneyPrice);
+        if (purchaseSuccessFaith)
+        {
+            moneyLevel++;
+            UpdateUI(5);
+        }
+    }
+
+
     public void ClickPopulationUpgrade()
     {
-        int populationPrice = CalculatePopulationPrice();
+        float populationPrice = CalculatePopulationPrice();
 
-        bool purchaseSuccess = gameManager.PurchaseAction(populationPrice);
+        bool purchaseSuccess = gameManager.PurchaseActionFaith(populationPrice);
         if (purchaseSuccess)
         {
             populationLevel++;
@@ -74,71 +104,130 @@ public class Upgrades : MonoBehaviour
     }
     public void ClickMilitiaUpgrade()
     {
-        int militiaPrice = CalculateMilitiaPrice();
+        float militiaPrice = CalculateMilitiaPrice();
 
         bool purchaseSuccess = gameManager.PurchaseActionMoney(militiaPrice);
-        if (purchaseSuccess)
+        bool purchaseSuccessMoney = gameManager.PurchaseActionFaith(militiaPrice);
+        if (purchaseSuccess && purchaseSuccessMoney)
         {
-            globalResources.MilitiaBuy();
-            militiaLevel++;
+            if (GlobalResources.militiaCount < 10)
+            {
+                globalResources.MilitiaBuy();
+            }
+            else
+            {
+                militiaLevel++;
+            }
+
             UpdateUI(2);
-           
+
         }
     }
     public void ClickFoodUpgrade()
     {
-        int foodPrice = CalculateFoodPrice();
+        float foodPrice = CalculateFoodPrice();
 
         bool purchaseSuccess = gameManager.PurchaseActionMoney(foodPrice);
-        if (purchaseSuccess)
+        bool purchaseSuccessMoney = gameManager.PurchaseActionFaith(foodPrice);
+        if (purchaseSuccess && purchaseSuccessMoney)
         {
-            foodLevel++;
-            globalResources.FoodBuy();
+            //foodLevel++;
+            if(GlobalResources.foodCount < 10)
+            {
+                globalResources.FoodBuy();
+            }
+            else
+            {
+                foodLevel++;
+            }
+            
             UpdateUI(3);
            
         }
     }
-    
+
     public void ClickHousingUpgrade()
     {
-        int housingPrice = CalculateHousingPrice();
+        float housingPrice = CalculateHousingPrice();
 
         bool purchaseSuccess = gameManager.PurchaseActionMoney(housingPrice);
-        if (purchaseSuccess)
+        bool purchaseSuccessMoney = gameManager.PurchaseActionFaith(housingPrice);
+        if (purchaseSuccess && purchaseSuccessMoney)
         {
-            housingLevel++;
-            globalResources.HouseBuy();
+            if (GlobalResources.housingCount < 10)
+            {
+                globalResources.HouseBuy();
+            }
+            else
+            {
+                housingLevel++;
+            }
+
             UpdateUI(4);
-           
+
         }
     }
-    
+
     // Calculations for each upgrade prices
-    int CalculateFaithPrice()
+    float CalculateFaithPrice()
     {
-        int faithPrice = Mathf.RoundToInt(Mathf.Pow(startPrice, faithLevel + 1) * upgradePriceMultiplier); 
+        float faithPrice = Mathf.Round(Mathf.Pow(faithStartPrice, faithLevel + 1) * upgradePriceMultiplier); 
         return faithPrice;
-        
     }
-    int CalculatePopulationPrice()
+
+    float CalculateMoneyPrice()
     {
-        int populationPrice = Mathf.RoundToInt(Mathf.Pow(populationStartPrice, populationLevel + 1) * upgradePriceMultiplier);
+        float moneyPrice = Mathf.Round(Mathf.Pow(moneyStartPrice, moneyLevel + 1) * upgradePriceMultiplier);
+        return moneyPrice;
+    }
+
+    float CalculatePopulationPrice()
+    {
+        float populationPrice = Mathf.Round(Mathf.Pow(populationStartPrice, populationLevel + 1) * upgradePriceMultiplier);
         return populationPrice;
     }
+
     //Upgrades use money
-    int CalculateMilitiaPrice()
+    float CalculateMilitiaPrice()
     {
-        int militiaPrice = Mathf.RoundToInt(Mathf.Pow(militiaStartPrice, militiaLevel + 1) * upgradePriceMultiplier);
+        float militiaPrice;
+        if (GlobalResources.militiaCount < 10)
+        {
+            militiaPrice = Mathf.Round(militiaStartPrice * (GlobalResources.militiaCount + 1));
+        }
+        else
+        {
+            militiaPrice = Mathf.Round(Mathf.Pow((militiaStartPrice), militiaLevel + 1) * upgradePriceMultiplier);
+        }
+
         return militiaPrice;
     }
-    int CalculateFoodPrice()
+    float CalculateFoodPrice()
     {
-        int foodPrice = Mathf.RoundToInt(Mathf.Pow(foodStartPrice, foodLevel + 1) * upgradePriceMultiplier);
+        float foodPrice;
+        if (GlobalResources.foodCount < 10)
+        {
+            foodPrice = Mathf.Round(foodStartPrice * (GlobalResources.foodCount + 1));
+        }
+        else
+        {
+            foodPrice = Mathf.Round(Mathf.Pow((foodStartPrice * 100), foodLevel + 1) * upgradePriceMultiplier);
+        }
+
         return foodPrice;
     }
-    int CalculateHousingPrice()
+    float CalculateHousingPrice()
     {
-        int housingPrice = Mathf.RoundToInt(Mathf.Pow(housingStartPrice, housingLevel + 1) * upgradePriceMultiplier);
+        float housingPrice;
+        if (GlobalResources.housingCount < 10)
+        {
+            housingPrice = Mathf.Round(housingStartPrice * (GlobalResources.housingCount + 1));
+        }
+        else
+        {
+            housingPrice = Mathf.Round(Mathf.Pow((housingStartPrice * 100), housingLevel + 1) * upgradePriceMultiplier);
+        }
+
         return housingPrice;
     }
 
@@ -148,6 +237,27 @@ public class Upgrades : MonoBehaviour
         
     }*/
 
+    void UpdateButtonUI()
+    {
+        
+        bool canAffordFaith = GlobalResources.faithCount >= CalculateFaithPrice();
+        faithUpgradeButton.interactable = canAffordFaith;
+
+        bool canAffordMoney = GlobalResources.faithCount >= CalculateMoneyPrice();
+        moneyUpgradeButton.interactable = canAffordMoney;
+       
+        bool canAffordPopulation = GlobalResources.faithCount >= CalculatePopulationPrice();
+        populationUpgradeButton.interactable = canAffordPopulation;
+
+        bool canAffordMilitia = GlobalResources.moneyCount >= CalculateMilitiaPrice();
+        militiaUpgradeButton.interactable = canAffordMilitia;
+
+        bool canAffordFood = GlobalResources.moneyCount >= CalculateFoodPrice();
+        foodUpgradeButton.interactable = canAffordFood;
+
+        bool canAffordHousing = GlobalResources.moneyCount >= CalculateHousingPrice();
+        housingUpgradeButton.interactable = canAffordHousing;
+    }
     void UpdateUI(int upgradeID)
     {
         switch (upgradeID)
@@ -161,22 +271,35 @@ public class Upgrades : MonoBehaviour
             case 1:
                 populationPriceText.text = "Cost: " + CalculatePopulationPrice().ToString();
                 incomeInfoText.text = "Level: " + populationLevel.ToString();
+               
                 break;
 
             case 2:
                 militiaPriceText.text = "Cost: " + CalculateMilitiaPrice().ToString();
                 incomeInfoText.text = "Level: " + militiaLevel.ToString();
+                
                 break;
+
             case 3:
                 foodPriceText.text = "Cost: " + CalculateFoodPrice().ToString();
                 incomeInfoText.text = "Level: " + foodLevel.ToString();
+                
                 break;
+
             case 4:
                 housingPriceText.text = "Cost: " + CalculateHousingPrice().ToString();
                 incomeInfoText.text = "Level: " + housingLevel.ToString();
+               
                 break;
+
+            case 5:
+                moneyPriceText.text = "Cost: " + CalculateMoneyPrice().ToString();
+                incomeInfoText.text = "Level: " + moneyLevel.ToString();
+                break;
+
         }
     }
+    
     /*private void UpdateUI()
     {
         /* populationPriceText.text = CalculatePopulationPrice().ToString();
