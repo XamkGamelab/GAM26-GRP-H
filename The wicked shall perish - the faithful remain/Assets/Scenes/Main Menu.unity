@@ -4011,6 +4011,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
   nameText: {fileID: 1038807064056531013}
   dialogueText: {fileID: 6566992918927811810}
+  pauseAmount: 8
+  textDelay: 0.05
   townOfficial: {fileID: 1334134081}
   firstHouse: {fileID: 490216438}
   firstHeretic: {fileID: 787395131}
@@ -8690,8 +8692,10 @@ MonoBehaviour:
   - name: MainMenu
     clip: {fileID: 0}
   sfxSounds:
-  - name: TextSound
-    clip: {fileID: 8300000, guid: 161ee38ae121aa745a0cbf22b5bfc60c, type: 3}
+  - name: TextSoundPositive
+    clip: {fileID: 8300000, guid: e15373484f3d0c14283392f6b1de256e, type: 3}
+  - name: TextSoundNegative
+    clip: {fileID: 8300000, guid: 022b0135f0bcf5247bc07e08c4073f91, type: 3}
   - name: Button
     clip: {fileID: 8300000, guid: 165ddc26e35b1074e99e1563a0ff2ae9, type: 3}
   - name: UpgradeMoney

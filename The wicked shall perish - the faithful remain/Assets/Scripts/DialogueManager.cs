@@ -9,6 +9,8 @@ public class DialogueManager : MonoBehaviour
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	public TextMeshProUGUI nameText;
 	public TextMeshProUGUI dialogueText;
+	public float pauseAmount = 8f;
+	public float textDelay = 0.07f;
 
 	//Eri arvot per count if lauseille
 	int nextDialogue = 0;//Uusi per if lause 
@@ -129,7 +131,7 @@ public class DialogueManager : MonoBehaviour
 	}
 	IEnumerator TriggerPause()//Jos tarvii pistää aikaa väliin
 	{
-		yield return new WaitForSeconds(6);
+		yield return new WaitForSeconds(pauseAmount);
 		DisplayNextSentence();
 	}
 
@@ -206,8 +208,8 @@ public class DialogueManager : MonoBehaviour
 		foreach (char letter in sentence.ToCharArray())
 		{
 			dialogueText.text += letter;
-			AudioManager.Instance.PlaySFX("TextSound");
-			yield return new WaitForSeconds(0.05f);
+			yield return new WaitForSeconds(textDelay);
+			AudioManager.Instance.PlaySFX("TextSoundPositive");
 			yield return null;
 		}
 		isTyping = false;
