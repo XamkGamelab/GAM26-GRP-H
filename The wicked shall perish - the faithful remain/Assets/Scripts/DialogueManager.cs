@@ -52,9 +52,8 @@ public class DialogueManager : MonoBehaviour
 	[SerializeField] GameObject Fire;
 	[SerializeField] GameObject Flood;
 	[SerializeField] GameObject Beast;
-	[SerializeField] GameObject WhatIsTheCharge;
 	[SerializeField] GameObject Raid;
-
+	[SerializeField] GameObject WhatIsTheCharge;
 
 	float initialSpawn = 30f;
 	float minSpawnDelay = 20f;
@@ -381,40 +380,41 @@ public class DialogueManager : MonoBehaviour
 				Debug.Log("Plague");
 				GlobalResources.populationCount -= Mathf.Round(GlobalResources.populationCount * Random.Range(0.3f, 0.7f));
 				break;
-				//Tulipalo
+				//Rutto
 			case 2:
 			case 3:
 				Fire.GetComponent<DialogueTrigger>().TriggerDialogue();//jotain taas sun dialogue 
-				AudioManager.Instance.PlaySFX("EventFire");
-				Debug.Log("fire");
+				Debug.Log("Fire");
 				GlobalResources.housingCount -= Mathf.Round(GlobalResources.housingCount * Random.Range(0.2f, 0.6f));
 				GlobalResources.foodCount -= Mathf.Round(GlobalResources.foodCount * Random.Range(0.2f, 0.6f));
+				AudioManager.Instance.PlaySFX("EventFire");
 				break;
-				//Tulva
+				//Tulipalo
 			case 4:
 			case 5:
 				Flood.GetComponent<DialogueTrigger>().TriggerDialogue();
-				AudioManager.Instance.PlaySFX("EventFlood");
 				GlobalResources.housingCount -= Mathf.Round(GlobalResources.housingCount * Random.Range(0.2f, 0.6f));
 				GlobalResources.foodCount -= Mathf.Round(GlobalResources.foodCount * Random.Range(0.2f, 0.6f));
 				Debug.Log("Flood");
+				AudioManager.Instance.PlaySFX("EventFlood");
 				break;
-				//Peto on irti
+				//Tulva
 			case 6:
 			case 7:
 				Beast.GetComponent<DialogueTrigger>().TriggerDialogue();
-				AudioManager.Instance.PlaySFX("EventBeast");
 				GlobalResources.populationCount -= Mathf.Round(GlobalResources.populationCount * Random.Range(0.1f, 0.3f));
-				Debug.Log("beast");
+				Debug.Log("Beast");
+				AudioManager.Instance.PlaySFX("EventBeast");
 				break;
-			//Ryöstöretki
+				// Peto on irti
 			case 8:
 			case 9:
 				Raid.GetComponent<DialogueTrigger>().TriggerDialogue();
 				AudioManager.Instance.PlaySFX("EventRaid");
 				GlobalResources.moneyCount -= Mathf.Round(GlobalResources.moneyCount * Random.Range(0.1f, 0.8f));
-				Debug.Log("What is the ...");
+				Debug.Log("Raid!");
 				break;
+				// Can't have shit in Detroit
 				
 			case 10:
 				WhatIsTheCharge.GetComponent<DialogueTrigger>().TriggerDialogue();
@@ -422,12 +422,11 @@ public class DialogueManager : MonoBehaviour
 				GlobalResources.faithCount -= Mathf.Round(GlobalResources.faithCount * Random.Range(0.1f, 0.8f));
 				Debug.Log("What is the ...");
 				break;
+				// Succulent Chinese meal
 
 				// ja niin edelleen
 		}
 	}
-
-
 }
 
 

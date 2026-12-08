@@ -4015,16 +4015,16 @@ MonoBehaviour:
   firstHouse: {fileID: 490216438}
   firstHeretic: {fileID: 787395131}
   firstMilitia: {fileID: 547653469}
-  newHouse: {fileID: 0}
+  newHouse: {fileID: 1489087353}
   hereticIncreace: {fileID: 337728148}
   foodIncreace: {fileID: 280732081}
   moneyIncreace: {fileID: 1291969612}
-  Plague: {fileID: 0}
+  Plague: {fileID: 1219022215}
   Fire: {fileID: 416595618}
-  Flood: {fileID: 0}
+  Flood: {fileID: 1929567624}
   Beast: {fileID: 1462558959}
-  WhatIsTheCharge: {fileID: 0}
-  Raid: {fileID: 0}
+  Raid: {fileID: 1835852084}
+  WhatIsTheCharge: {fileID: 244040931}
 --- !u!4 &826839608
 Transform:
   m_ObjectHideFlags: 0
@@ -7268,6 +7268,54 @@ MonoBehaviour:
     name: Beast
     sentences:
     - 'A terrible creature is said to haunt the outskirts of the town. Poor souls have fallen as its pray. '
+--- !u!1 &1489087353
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1489087354}
+  - component: {fileID: 1489087355}
+  m_Layer: 0
+  m_Name: NewHouse
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1489087354
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1489087353}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2016634854}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1489087355
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1489087353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b7966155b511ce4b9876187304104e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
+  dialogue:
+    name: Town Official
+    sentences:
+    - '"A new household shall have shelter"'
 --- !u!1 &1497531783
 GameObject:
   m_ObjectHideFlags: 0
@@ -8640,7 +8688,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   musicSounds:
   - name: MainMenu
-    clip: {fileID: 8300000, guid: eb4343b511f292f4c8bde9f65a5c38ff, type: 3}
+    clip: {fileID: 0}
   sfxSounds:
   - name: TextSound
     clip: {fileID: 8300000, guid: 161ee38ae121aa745a0cbf22b5bfc60c, type: 3}
@@ -9356,6 +9404,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1334134082}
+  - {fileID: 1489087354}
   - {fileID: 490216439}
   - {fileID: 787395132}
   - {fileID: 547653470}
