@@ -1,4 +1,5 @@
 using System.Collections;
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -44,7 +45,7 @@ public class GlobalResources : MonoBehaviour
     float populationConstant = 2;
     float foodConstant = 1;
     float housingConstant = 1;
-    float militiaConstant = 2;
+    //float militiaConstant = 2;
     float HereticMultiplier = 0.1f;
 
     //upgrade values and other modifiers
@@ -73,6 +74,8 @@ public class GlobalResources : MonoBehaviour
     public GameObject foodUpgrades;
     public GameObject housingUpgrades;
     public GameObject militiaUpgrades;
+
+    public event Action<float> OnCurrencyEarned;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatic()
@@ -189,6 +192,7 @@ public void ResetData()
     {
         faithCount += ((Mathf.Pow(FaithPerCitizen, 1 + faithUpgradeLevel) * populationCount) * GrowthLimiter) * Time.deltaTime;
         faithCount -= hereticCount * Time.deltaTime;
+        OnCurrencyEarned?.Invoke(faithCount);
     }
 
     public void MoneyGen()
