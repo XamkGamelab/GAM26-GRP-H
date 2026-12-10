@@ -1,5 +1,8 @@
 using TMPro;
 using UnityEngine;
+using System;
+using System.Collections.Generic;
+
 using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
@@ -8,14 +11,18 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI incomeText;
     [SerializeField] Upgrades[] upgrades;
 
-    
+    public static event Action<string, Dictionary<string, object>> PlayerCreated;
+    public static event Action<string, Dictionary<string, object>> SessionStarted;
+
+    public static string PlayerId { get; private set; }
+    public static long SessionId { get; private set; }
     
 
     //float lastFaithValue = 0;
 
     void Start()
     {
-        
+      SessionId = DateTime.Now.Ticks;  
     }
 
     
@@ -26,7 +33,9 @@ public class GameManager : MonoBehaviour
         //IdleCalculate();
     }
 
- 
+    
+        
+    
     /*void IdleCalculate()
     {
         float sum = 0;

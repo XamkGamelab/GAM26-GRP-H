@@ -1,36 +1,63 @@
+using Newtonsoft.Json;
 using UnityEngine;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.Tracing;
+using UnityEditor.Overlays;
+
 
 
 [System.Serializable]
 public class EventManager 
 {
+    private const string eventDataSaveKey = "eventData";
+
     public int playerID;
     public int sessionID;
     public float timestamp;
     public int experimentID;
     string eventName;
 
-    public const string PlayerPrefsKeyName = "SavedGameData"; 
+    
+    EventManager GameManager = new EventManager();
+    
     
 
     void Start()
     {
+        //GameManager.PlayerCreated += SaveData;
+        //GameManager.SessionStarted += SaveData;
+        Upgrades.OnUpgradePurchased += SaveData;
+        GlobalResources.OnCurrencyEarned += SaveData;
+
+
         //GlobalResources.OnCurrencyEarned += HandleCurrencyEarnEvent;
     }
     
-    /*struct EventData()
+    private void SaveData(string eventName, Dictionary<string, object> otherVariables = null)
     {
-        //????
-    }*/
-    
-    public void SaveToPlayerPrefs()
-    {
-        string Json = JsonUtility.ToJson(this);
+        EventData eventData = new()
+        {
+            eventName = eventName,
+            //playerId = GameManager.PlayerId,
+            sessionID = GameManager.sessionID,
+            timeStamp = DateTime.Now,
+            otherVariables = otherVariables
 
-        PlayerPrefs.SetString(PlayerPrefsKeyName, Json);
-        PlayerPrefs.Save();
+        };
+        string dataAsString = JsonConvert.SerializeObject(eventData) + '\n';
+        string totalData = PlayerPrefs.GetString(eventDataSaveKey) + dataAsString;
+        Debug.Log(totalData);
+        PlayerPrefs.SetString(eventDataSaveKey, totalData);
     }
+   [Serializable]
+    public struct EventData
+    {
+        public string eventName;
+        public string playerId;
+        public long sessionID;
+        public DateTime timeStamp;
+        [SerializeField] public Dictionary<string, object> otherVariables;
+    }
+    
+    
 }

@@ -2,6 +2,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Assemblies;
 using UnityEngine.UI;
+using System;
+using System.Collections.Generic;
 //using UnityEngine.UIElements;
 
 public class Upgrades : MonoBehaviour
@@ -44,6 +46,14 @@ public class Upgrades : MonoBehaviour
     public Button foodUpgradeButton;
     public Button housingUpgradeButton;
     public Button militiaUpgradeButton;
+
+    public static event Action<string, Dictionary<string, object>> OnUpgradePurchased;
+    public static event Action OnFaithUpgradePurchased;
+    public static event Action OnMoneyUpgradePurchased;
+    public static event Action OnPopulationUpgradePurchased;
+    public static event Action OnFoodUpgradePurchased;
+    public static event Action OnHousingUpgradePurchased;
+    public static event Action OnMilitiaUpgradePurchased;
 
     private void Start()
     {
@@ -144,6 +154,16 @@ public class Upgrades : MonoBehaviour
             
             UpdateUI(3);
            
+           Dictionary<string, object> upgradePurchasedExtraData = new()
+            {
+                { "upgradeType", foodPrice },
+                { "generatorType", "resources" },
+                { "upgradeFoodPrice", foodPrice },
+                { "upgradeHousingPrice", upgradePriceMultiplier },
+                { "upgradeMilitiaPrice", upgradePriceMultiplier }
+            };
+            OnUpgradePurchased?.Invoke("upgradePurchasedEvent", upgradePurchasedExtraData);
+            OnFoodUpgradePurchased?.Invoke();
         }
     }
 
