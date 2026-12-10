@@ -3114,22 +3114,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcfa915f046079a4d831e9dd8aa67af8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
-  nameText: {fileID: 1038807064056531013}
-  dialogueText: {fileID: 6566992918927811810}
-  townOfficial: {fileID: 0}
-  firstHouse: {fileID: 0}
-  firstHeretic: {fileID: 0}
-  firstMilitia: {fileID: 0}
-  newHouse: {fileID: 0}
-  hereticIncreace: {fileID: 0}
-  foodIncreace: {fileID: 0}
-  moneyIncreace: {fileID: 0}
-  plague: {fileID: 0}
-  Fire: {fileID: 0}
-  flood: {fileID: 0}
-  Beast: {fileID: 0}
-  whatIsTheCharge: {fileID: 0}
-  raid: {fileID: 0}
 --- !u!4 &826839608
 Transform:
   m_ObjectHideFlags: 0
@@ -11535,10 +11519,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MapChanger
   map: {fileID: 6921615949141669128}
   images:
-  - {fileID: 21300000, guid: 6d3d85fc423d51f4cb1f0cfb0816611c, type: 3}
-  - {fileID: 21300000, guid: 5f04578b1c408564e984a8432044f9b7, type: 3}
-  - {fileID: 21300000, guid: 3034997818a87dc4f9d0b20a27463209, type: 3}
-  - {fileID: 21300000, guid: 7527d05c8a80c6542b10369b9538670d, type: 3}
+  - {fileID: 21300000, guid: 30ff2b84086b15447b6c8545d2124c9d, type: 3}
+  - {fileID: 21300000, guid: 932fe29913fbb2e4a990666066936e54, type: 3}
+  - {fileID: 6570523144445377672, guid: 734601229d7906a48a661eec322cdb26, type: 3}
+  - {fileID: 21300000, guid: 829c5d98df4360f42a2c721e0d0d60cd, type: 3}
 --- !u!1 &7215348190336205664
 GameObject:
   m_ObjectHideFlags: 0
