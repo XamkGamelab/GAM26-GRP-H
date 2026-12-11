@@ -84,6 +84,16 @@ public class Upgrades : MonoBehaviour
             
             faithLevel++;
             UpdateUI(0);
+
+            Dictionary<string, object> upgradePurchasedExtraData = new()
+            {
+                { "upgradeType", "Housing Upgrade" },
+                { "generatorType", "resources" },
+                { "upgradeFoodPrice", faithPrice }
+               
+            };
+            OnUpgradePurchased?.Invoke("upgradePurchasedEvent", upgradePurchasedExtraData);
+            OnFaithUpgradePurchased?.Invoke();
         }
     }
 
@@ -96,6 +106,16 @@ public class Upgrades : MonoBehaviour
         {
             moneyLevel++;
             UpdateUI(5);
+
+            Dictionary<string, object> upgradePurchasedExtraData = new()
+            {
+                { "upgradeType", "Housing Upgrade" },
+                { "generatorType", "resources" },
+                { "upgradeFoodPrice", moneyPrice }
+               
+            };
+            OnUpgradePurchased?.Invoke("upgradePurchasedEvent", upgradePurchasedExtraData);
+            OnMoneyUpgradePurchased?.Invoke();
         }
     }
 
@@ -110,6 +130,15 @@ public class Upgrades : MonoBehaviour
             populationLevel++;
             UpdateUI(1);
            
+           Dictionary<string, object> upgradePurchasedExtraData = new()
+            {
+                { "upgradeType", "Housing Upgrade" },
+                { "generatorType", "resources" },
+                { "upgradeFoodPrice", populationPrice }
+               
+            };
+            OnUpgradePurchased?.Invoke("upgradePurchasedEvent", upgradePurchasedExtraData);
+            OnPopulationUpgradePurchased?.Invoke();
         }
     }
     public void ClickMilitiaUpgrade()
@@ -131,6 +160,16 @@ public class Upgrades : MonoBehaviour
 
             militiaLevel++;
             UpdateUI(2);
+
+            Dictionary<string, object> upgradePurchasedExtraData = new()
+            {
+                { "upgradeType", "Militia Upgrade" },
+                { "generatorType", "resources" },
+                { "upgradeFoodPrice", militiaPrice }
+               
+            };
+            OnUpgradePurchased?.Invoke("upgradePurchasedEvent", upgradePurchasedExtraData);
+            OnMilitiaUpgradePurchased?.Invoke();
 
         }
     }
@@ -156,11 +195,10 @@ public class Upgrades : MonoBehaviour
            
            Dictionary<string, object> upgradePurchasedExtraData = new()
             {
-                { "upgradeType", foodPrice },
+                { "upgradeType", "Food Upgrade" },
                 { "generatorType", "resources" },
-                { "upgradeFoodPrice", foodPrice },
-                { "upgradeHousingPrice", upgradePriceMultiplier },
-                { "upgradeMilitiaPrice", upgradePriceMultiplier }
+                { "upgradeFoodPrice", foodPrice }
+               
             };
             OnUpgradePurchased?.Invoke("upgradePurchasedEvent", upgradePurchasedExtraData);
             OnFoodUpgradePurchased?.Invoke();
@@ -185,6 +223,16 @@ public class Upgrades : MonoBehaviour
             }
 
             UpdateUI(4);
+
+            Dictionary<string, object> upgradePurchasedExtraData = new()
+            {
+                { "upgradeType", "Housing Upgrade" },
+                { "generatorType", "resources" },
+                { "upgradeFoodPrice", housingPrice }
+               
+            };
+            OnUpgradePurchased?.Invoke("upgradePurchasedEvent", upgradePurchasedExtraData);
+            OnHousingUpgradePurchased?.Invoke();
 
         }
     }

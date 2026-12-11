@@ -18,15 +18,22 @@ public class EventManager
     string eventName;
 
     
-    EventManager GameManager = new EventManager();
+    //EventManager GameManager = new EventManager();
     
     
 
     void Start()
     {
-        //GameManager.PlayerCreated += SaveData;
-        //GameManager.SessionStarted += SaveData;
+        GameManager.playerCreated += SaveData;
+        GameManager.sessionStarted += SaveData;
+        GameManager.OnUpdateTrackedPlaytime += SaveData;
         Upgrades.OnUpgradePurchased += SaveData;
+        //Upgrades.OnFaithUpgradePurchased += SaveData
+        //Upgrades.OnFoodUpgradePurchased += SaveData;
+        //Upgrades.OnHousingUpgradePurchased += SaveData;
+        //Upgrades.OnMilitiaUpgradePurchased += SaveData;
+        //Upgrades.OnMoneyUpgradePurchased += SaveData;
+        //Upgrades.OnPopulationUpgradePurchased += SaveData;
         GlobalResources.OnCurrencyEarned += SaveData;
 
 
@@ -38,8 +45,8 @@ public class EventManager
         EventData eventData = new()
         {
             eventName = eventName,
-            //playerId = GameManager.PlayerId,
-            sessionID = GameManager.sessionID,
+            playerId = GameManager.PlayerId,
+            sessionID = GameManager.SessionId,
             timeStamp = DateTime.Now,
             otherVariables = otherVariables
 
