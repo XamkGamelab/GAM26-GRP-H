@@ -209,7 +209,7 @@ public class DialogueManager : MonoBehaviour
 		{
 			dialogueText.text += letter;
 			yield return new WaitForSeconds(textDelay);
-			AudioManager.Instance.PlaySFX("TextSoundPositive");
+			AudioManager.Instance.PlayText("TextSoundPositive");
 			yield return null;
 		}
 		isTyping = false;

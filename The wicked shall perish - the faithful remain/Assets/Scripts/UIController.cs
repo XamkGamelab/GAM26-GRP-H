@@ -7,10 +7,11 @@ using TMPro;
 
 public class UIController : MonoBehaviour
 {
-    public Slider _musicSlider, _sfxSlider;
+    public Slider _musicSlider, _sfxSlider, _textSlider;
     [SerializeField] private TextMeshProUGUI musicTxt;
     [SerializeField] private TextMeshProUGUI sfxTxt;
-
+    [SerializeField] private TextMeshProUGUI textTxt;
+/*
     public void ToggleMusic()
     {
         AudioManager.Instance.ToggleMusic();
@@ -20,7 +21,11 @@ public class UIController : MonoBehaviour
     {
         AudioManager.Instance.ToggleSFX();
     }
-
+    public void ToggleText()
+    {
+        AudioManager.Instance.ToggleText();
+    }
+*/
     public void MusicVolume()
     {
         AudioManager.Instance.MusicVolume(_musicSlider.value);
@@ -29,6 +34,10 @@ public class UIController : MonoBehaviour
     public void SFXVolume()
     {
         AudioManager.Instance.SFXVolume(_sfxSlider.value);
+    }
+    public void TextVolume()
+    {
+        AudioManager.Instance.TextVolume(_sfxSlider.value);
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -42,5 +51,6 @@ public class UIController : MonoBehaviour
     {
         musicTxt.SetText(_musicSlider.value.ToString());
         sfxTxt.SetText(_sfxSlider.value.ToString());
+        textTxt.SetText(_textSlider.value.ToString());
     }
 }

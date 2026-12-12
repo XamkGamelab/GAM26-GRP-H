@@ -7,8 +7,8 @@ using System.IO.Compression;
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance;    // Static instance to easily access the code from anywhere
-    public Sound[] musicSounds, sfxSounds;
-    public AudioSource musicSource, sfxSource;
+    public Sound[] musicSounds, sfxSounds, textSounds;
+    public AudioSource musicSource, sfxSource, textSource;
 
     public void Awake()
     {
@@ -25,7 +25,7 @@ public class AudioManager : MonoBehaviour
 
     private void Start()
     {
-        PlayMusic("MainMenu");
+        PlayMusic("BGM");
     }
     public void PlayMusic(string name)
     {
@@ -55,6 +55,20 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    public void PlayText(string name)
+    {
+        Sound sound = Array.Find(textSounds, x => x.name == name);
+
+        if (sound == null)
+        {
+            Debug.Log("Text sound not found :/");
+        }    
+        else
+        {
+            textSource.PlayOneShot(sound.clip);
+        }
+    }
+/*
     public void ToggleMusic()
     {
         musicSource.mute = !musicSource.mute;
@@ -63,6 +77,11 @@ public class AudioManager : MonoBehaviour
     {
         sfxSource.mute = !sfxSource.mute;
     }
+    public void ToggleText()
+    {
+        textSource.mute = !textSource.mute;
+    }
+    */
 
     public void MusicVolume(float volume)
     {
@@ -71,6 +90,10 @@ public class AudioManager : MonoBehaviour
     public void SFXVolume(float volume)
     {
         sfxSource.volume = volume;
+    }
+    public void TextVolume(float volume)
+    {
+        textSource.volume = volume;
     }
 }
 
