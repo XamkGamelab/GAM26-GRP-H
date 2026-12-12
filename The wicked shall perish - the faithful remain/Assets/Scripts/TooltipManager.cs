@@ -33,7 +33,7 @@ public class TooltipManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        transform.position = Input.mousePosition;
+        transform.position = Mouse.current.position.ReadValue();
     }
 
     public void SetAndShowToolTip(string message)
