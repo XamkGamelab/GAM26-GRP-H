@@ -2108,10 +2108,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1107058786}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 130, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &392222887
 MonoBehaviour:
@@ -2133,13 +2133,13 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '+========+
+  m_text: '+=========+
 
     |                    |
 
     |                    |
 
-    +========+'
+    +=========+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2751,6 +2751,7 @@ MonoBehaviour:
   - {fileID: 1018997907}
   - {fileID: 2139880757}
   - {fileID: 468767272}
+  playerId: hfosdfldmfs
 --- !u!4 &497808518
 Transform:
   m_ObjectHideFlags: 0
@@ -3868,6 +3869,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
   nameText: {fileID: 1038807064056531013}
   dialogueText: {fileID: 6566992918927811810}
+  pauseAmount: 8
+  textDelay: 0.07
   townOfficial: {fileID: 1334134081}
   firstHouse: {fileID: 490216438}
   firstHeretic: {fileID: 787395131}
@@ -3876,12 +3879,12 @@ MonoBehaviour:
   hereticIncreace: {fileID: 337728148}
   foodIncreace: {fileID: 280732081}
   moneyIncreace: {fileID: 1291969612}
-  plague: {fileID: 1219022215}
+  Plague: {fileID: 0}
   Fire: {fileID: 416595618}
-  flood: {fileID: 1929567624}
+  Flood: {fileID: 0}
   Beast: {fileID: 1462558959}
-  whatIsTheCharge: {fileID: 244040931}
-  raid: {fileID: 1835852084}
+  Raid: {fileID: 0}
+  WhatIsTheCharge: {fileID: 0}
 --- !u!4 &826839608
 Transform:
   m_ObjectHideFlags: 0
@@ -5644,8 +5647,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -0.8}
-  m_SizeDelta: {x: 120, y: 70}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1107517667
 GameObject:
@@ -5713,8 +5716,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5737,7 +5740,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -9108,10 +9111,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1107058786}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 108.7, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1898982347
 MonoBehaviour:
