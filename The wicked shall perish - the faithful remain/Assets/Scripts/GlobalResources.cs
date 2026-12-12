@@ -1,4 +1,5 @@
 using System.Collections;
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -44,7 +45,7 @@ public class GlobalResources : MonoBehaviour
     float populationConstant = 2;
     float foodConstant = 1;
     float housingConstant = 1;
-    float militiaConstant = 2;
+    //float militiaConstant = 2;
     float HereticMultiplier = 0.1f;
 
     //upgrade values and other modifiers
@@ -73,6 +74,9 @@ public class GlobalResources : MonoBehaviour
     public GameObject foodUpgrades;
     public GameObject housingUpgrades;
     public GameObject militiaUpgrades;
+
+    //public event Action<float> OnCurrencyEarned;
+    public static event Action<string, Dictionary<string, object>> OnCurrencyEarned;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatic()
@@ -179,6 +183,14 @@ public void ResetData()
     {
         if (populationUpgradeLevel < 1) return;
         populationCount += ((Mathf.Pow(populationConstant, 1 + populationUpgradeLevel)) * GrowthLimiter * ((foodCount + housingCount) / 2)) * Time.deltaTime;// t�h�n mukaan ne upgrade arvot
+
+        Dictionary<string, object> currencyEarnedExtraData = new()
+            {
+                { "currencyType", "Population" },
+                { "currencyAmount", populationCount },
+                { "currencySource", "clicked" }
+            };
+            OnCurrencyEarned?.Invoke("currencyEarnedEvent", currencyEarnedExtraData);
     }
     public void PopulationClick()//The Button
     {
@@ -189,6 +201,7 @@ public void ResetData()
     {
         faithCount += ((Mathf.Pow(FaithPerCitizen, 1 + faithUpgradeLevel) * populationCount) * GrowthLimiter) * Time.deltaTime;
         faithCount -= hereticCount * Time.deltaTime;
+        
     }
 
     public void MoneyGen()

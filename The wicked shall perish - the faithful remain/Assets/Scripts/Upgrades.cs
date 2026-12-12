@@ -2,6 +2,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Assemblies;
 using UnityEngine.UI;
+using System;
+using System.Collections.Generic;
 //using UnityEngine.UIElements;
 
 public class Upgrades : MonoBehaviour
@@ -45,6 +47,14 @@ public class Upgrades : MonoBehaviour
     public Button housingUpgradeButton;
     public Button militiaUpgradeButton;
 
+    public static event Action<string, Dictionary<string, object>> OnUpgradePurchased;
+    public static event Action OnFaithUpgradePurchased;
+    public static event Action OnMoneyUpgradePurchased;
+    public static event Action OnPopulationUpgradePurchased;
+    public static event Action OnFoodUpgradePurchased;
+    public static event Action OnHousingUpgradePurchased;
+    public static event Action OnMilitiaUpgradePurchased;
+
     private void Start()
     {
         UpdateUI(0);
@@ -74,6 +84,16 @@ public class Upgrades : MonoBehaviour
             
             faithLevel++;
             UpdateUI(0);
+
+            Dictionary<string, object> upgradePurchasedExtraData = new()
+            {
+                { "upgradeType", "Housing Upgrade" },
+                { "generatorType", "resources" },
+                { "upgradeFoodPrice", faithPrice }
+               
+            };
+            OnUpgradePurchased?.Invoke("upgradePurchasedEvent", upgradePurchasedExtraData);
+            OnFaithUpgradePurchased?.Invoke();
         }
     }
 
@@ -86,6 +106,16 @@ public class Upgrades : MonoBehaviour
         {
             moneyLevel++;
             UpdateUI(5);
+
+            Dictionary<string, object> upgradePurchasedExtraData = new()
+            {
+                { "upgradeType", "Housing Upgrade" },
+                { "generatorType", "resources" },
+                { "upgradeFoodPrice", moneyPrice }
+               
+            };
+            OnUpgradePurchased?.Invoke("upgradePurchasedEvent", upgradePurchasedExtraData);
+            OnMoneyUpgradePurchased?.Invoke();
         }
     }
 
@@ -100,6 +130,15 @@ public class Upgrades : MonoBehaviour
             populationLevel++;
             UpdateUI(1);
            
+           Dictionary<string, object> upgradePurchasedExtraData = new()
+            {
+                { "upgradeType", "Housing Upgrade" },
+                { "generatorType", "resources" },
+                { "upgradeFoodPrice", populationPrice }
+               
+            };
+            OnUpgradePurchased?.Invoke("upgradePurchasedEvent", upgradePurchasedExtraData);
+            OnPopulationUpgradePurchased?.Invoke();
         }
     }
     public void ClickMilitiaUpgrade()
@@ -121,6 +160,16 @@ public class Upgrades : MonoBehaviour
 
             militiaLevel++;
             UpdateUI(2);
+
+            Dictionary<string, object> upgradePurchasedExtraData = new()
+            {
+                { "upgradeType", "Militia Upgrade" },
+                { "generatorType", "resources" },
+                { "upgradeFoodPrice", militiaPrice }
+               
+            };
+            OnUpgradePurchased?.Invoke("upgradePurchasedEvent", upgradePurchasedExtraData);
+            OnMilitiaUpgradePurchased?.Invoke();
 
         }
     }
@@ -144,6 +193,15 @@ public class Upgrades : MonoBehaviour
             
             UpdateUI(3);
            
+           Dictionary<string, object> upgradePurchasedExtraData = new()
+            {
+                { "upgradeType", "Food Upgrade" },
+                { "generatorType", "resources" },
+                { "upgradeFoodPrice", foodPrice }
+               
+            };
+            OnUpgradePurchased?.Invoke("upgradePurchasedEvent", upgradePurchasedExtraData);
+            OnFoodUpgradePurchased?.Invoke();
         }
     }
 
@@ -165,6 +223,16 @@ public class Upgrades : MonoBehaviour
             }
 
             UpdateUI(4);
+
+            Dictionary<string, object> upgradePurchasedExtraData = new()
+            {
+                { "upgradeType", "Housing Upgrade" },
+                { "generatorType", "resources" },
+                { "upgradeFoodPrice", housingPrice }
+               
+            };
+            OnUpgradePurchased?.Invoke("upgradePurchasedEvent", upgradePurchasedExtraData);
+            OnHousingUpgradePurchased?.Invoke();
 
         }
     }
