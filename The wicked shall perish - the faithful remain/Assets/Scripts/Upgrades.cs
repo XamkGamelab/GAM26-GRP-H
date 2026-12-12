@@ -346,19 +346,19 @@ public class Upgrades : MonoBehaviour
                 break;
 
             case 2:
-                militiaPriceText.text = "Cost Faith & Money: " + CalculateMilitiaPrice().ToString();
+                militiaPriceText.text = "Cost Faith + Money: " + CalculateMilitiaPrice().ToString();
                 incomeInfoText.text = "Level: " + militiaLevel.ToString();
                 
                 break;
 
             case 3:
-                foodPriceText.text = "Cost Faith & Money: " + CalculateFoodPrice().ToString();
+                foodPriceText.text = "Cost Faith + Money: " + CalculateFoodPrice().ToString();
                 incomeInfoText.text = "Level: " + foodLevel.ToString();
                 
                 break;
 
             case 4:
-                housingPriceText.text = "Cost Faith & Money: " + CalculateHousingPrice().ToString();
+                housingPriceText.text = "Cost Faith + Money: " + CalculateHousingPrice().ToString();
                 incomeInfoText.text = "Level: " + housingLevel.ToString();
                
                 break;
