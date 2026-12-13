@@ -1,11 +1,15 @@
+using UnityEngine;
+using UnityEngine.UI;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 using System;
 using System.IO.Compression;
 
 public class AudioManager : MonoBehaviour
 {
+    [SerializeField] public Slider musicSlider;
+    [SerializeField] public Slider sfxSlider;
+    [SerializeField] public Slider textSlider;
     public static AudioManager Instance;    // Static instance to easily access the code from anywhere
     public Sound[] musicSounds, sfxSounds, textSounds;
     public AudioSource musicSource, sfxSource, textSource;
@@ -25,8 +29,44 @@ public class AudioManager : MonoBehaviour
 
     private void Start()
     {
+        if (!PlayerPrefs.HasKey("musicVolume") || 
+            !PlayerPrefs.HasKey("sfxVolume") ||
+            !PlayerPrefs.HasKey("textVolume"))      // If there isn't previous saved values, set volume to default
+            {
+                PlayerPrefs.SetFloat("musicVolume", musicSlider.value);
+                PlayerPrefs.SetFloat("sfxVolume", sfxSlider.value);
+                PlayerPrefs.SetFloat("textVolume", textSlider.value);
+            }
+            else
+            {
+                Load();
+            }
         PlayMusic("BGM");
     }
+
+    public void ChangeVolume()
+        {
+            AudioListener.volume = musicSlider.value;
+            AudioListener.volume = sfxSlider.value;
+            AudioListener.volume = textSlider.value;
+            Save();
+            Debug.Log($"Music volume: {musicSlider.value}, sfx volume: {sfxSlider.value}, text volume: {textSlider.value}");
+        }
+
+    private void Load()
+    {
+        musicSlider.value = PlayerPrefs.GetFloat("musicVolume");
+        sfxSlider.value = PlayerPrefs.GetFloat("sfxVolume");
+        textSlider.value = PlayerPrefs.GetFloat("textVolume");
+    }
+
+    private void Save()
+    {
+        PlayerPrefs.SetFloat("musicVolume", musicSlider.value);
+        PlayerPrefs.SetFloat("sfxVolume", sfxSlider.value);
+        PlayerPrefs.SetFloat("textVolume", textSlider.value);
+    }
+
     public void PlayMusic(string name)
     {
         Sound sound = Array.Find(musicSounds, x => x.name == name);
