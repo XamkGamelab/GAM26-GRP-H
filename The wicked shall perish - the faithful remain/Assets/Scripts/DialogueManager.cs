@@ -1,11 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Resources;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class DialogueManager : MonoBehaviour
 {
+	public static DialogueManager instance;
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	public TextMeshProUGUI nameText;
 	public TextMeshProUGUI dialogueText;
@@ -67,7 +69,25 @@ public class DialogueManager : MonoBehaviour
 	bool dialogueRunning = false;
 	bool isTyping = false;
 
-	void Start()
+    private void Awake()
+    {
+        if (instance == null)
+        {
+            DontDestroyOnLoad(gameObject);
+            instance = this;
+            
+            //Debug.Log("instance");
+            
+
+        }else
+        {
+            Destroy(gameObject);
+            Debug.LogWarning("destroyed Dialoque manager");
+            
+        }
+    }
+
+    void Start()
 	{
 		//Debug.Log(GlobalResources.populationCount);
 		Debug.Log(dialogueStarted);
@@ -187,6 +207,7 @@ public class DialogueManager : MonoBehaviour
 
    public void DisplayNextSentence ()
 	{
+		AudioManager.Instance.PlaySFX("Button");
 		if (isTyping) return;
 		if (sentences.Count == 0)
 		{

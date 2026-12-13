@@ -5,9 +5,12 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.UIElements;
+using Mono.Cecil;
+using System.Resources;
 
 public class GlobalResources : MonoBehaviour
 {
+    public static GlobalResources instance;
     //Hidden static float
     public static float faithCount;
     public static float populationCount;
@@ -79,6 +82,8 @@ public class GlobalResources : MonoBehaviour
     public static event Action<string, Dictionary<string, object>> OnCurrencyEarned;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+
+    
     static void ResetStatic()
     {
         faithCount = 0;
@@ -89,6 +94,24 @@ public class GlobalResources : MonoBehaviour
         militiaCount = 0;
         hereticCount = 0;
 
+    }
+
+    private void Awake()
+    {
+        if (instance == null)
+        {
+            DontDestroyOnLoad(gameObject);
+            instance = this;
+            
+            //Debug.Log("instance");
+            
+
+        }else
+        {
+            Destroy(gameObject);
+            Debug.LogWarning("destroyed Resource manager");
+            
+        }
     }
 
     private void Start()
@@ -195,6 +218,7 @@ public void ResetData()
     public void PopulationClick()//The Button
     {
         populationCount += missionaryTrip;
+        AudioManager.Instance.PlaySFX("Button");
     }
 
     public void FaithGen()
