@@ -1,11 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Resources;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class DialogueManager : MonoBehaviour
 {
+	public static DialogueManager instance;
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
 	public TextMeshProUGUI nameText;
 	public TextMeshProUGUI dialogueText;
@@ -57,6 +59,15 @@ public class DialogueManager : MonoBehaviour
 	[SerializeField] GameObject Raid;
 	[SerializeField] GameObject WhatIsTheCharge;
 
+	[Header("Image random event")]
+	public GameObject whatIsTheImage;
+	public GameObject beastIMG;
+	public GameObject fireAndFlames;
+	public GameObject plagueIMG;
+	public GameObject raidIMG;
+	public GameObject floodWave;
+
+
 	float initialSpawn = 30f;
 	float minSpawnDelay = 20f;
 	float maxSpawnDelay = 80f;
@@ -67,7 +78,25 @@ public class DialogueManager : MonoBehaviour
 	bool dialogueRunning = false;
 	bool isTyping = false;
 
-	void Start()
+    private void Awake()
+    {
+        if (instance == null)
+        {
+            DontDestroyOnLoad(gameObject);
+            instance = this;
+            
+            //Debug.Log("instance");
+            
+
+        }else
+        {
+            Destroy(gameObject);
+            Debug.LogWarning("destroyed Dialoque manager");
+            
+        }
+    }
+
+    void Start()
 	{
 		//Debug.Log(GlobalResources.populationCount);
 		Debug.Log(dialogueStarted);
@@ -132,6 +161,12 @@ public class DialogueManager : MonoBehaviour
 	IEnumerator TriggerPause()//Jos tarvii pistää aikaa väliin
 	{
 		yield return new WaitForSeconds(pauseAmount);
+		whatIsTheImage.SetActive(false);
+		beastIMG.SetActive(false);
+		raidIMG.SetActive(false);
+		plagueIMG.SetActive(false);
+		fireAndFlames.SetActive(false);
+		floodWave.SetActive(false);
 		DisplayNextSentence();
 	}
 
@@ -187,6 +222,7 @@ public class DialogueManager : MonoBehaviour
 
    public void DisplayNextSentence ()
 	{
+		AudioManager.Instance.PlaySFX("Button");
 		if (isTyping) return;
 		if (sentences.Count == 0)
 		{
@@ -209,7 +245,7 @@ public class DialogueManager : MonoBehaviour
 		{
 			dialogueText.text += letter;
 			yield return new WaitForSeconds(textDelay);
-			AudioManager.Instance.PlaySFX("TextSoundPositive");
+			AudioManager.Instance.PlayText("TextSoundPositive");
 			yield return null;
 		}
 		isTyping = false;
@@ -379,8 +415,11 @@ public class DialogueManager : MonoBehaviour
 			case 1:
 				Plague.GetComponent<DialogueTrigger>().TriggerDialogue();//Kutsutaan puhuja gameobject
 				AudioManager.Instance.PlaySFX("EventPlague");
+				plagueIMG.SetActive(true);
 				Debug.Log("Plague");
+				
 				GlobalResources.populationCount -= Mathf.Round(GlobalResources.populationCount * Random.Range(0.3f, 0.7f));
+				TriggerPause();
 				break;
 				//Rutto
 			case 2:
@@ -390,6 +429,8 @@ public class DialogueManager : MonoBehaviour
 				GlobalResources.housingCount -= Mathf.Round(GlobalResources.housingCount * Random.Range(0.2f, 0.6f));
 				GlobalResources.foodCount -= Mathf.Round(GlobalResources.foodCount * Random.Range(0.2f, 0.6f));
 				AudioManager.Instance.PlaySFX("EventFire");
+				fireAndFlames.SetActive(true);
+				TriggerPause();
 				break;
 				//Tulipalo
 			case 4:
@@ -399,6 +440,8 @@ public class DialogueManager : MonoBehaviour
 				GlobalResources.foodCount -= Mathf.Round(GlobalResources.foodCount * Random.Range(0.2f, 0.6f));
 				Debug.Log("Flood");
 				AudioManager.Instance.PlaySFX("EventFlood");
+				floodWave.SetActive(true);
+				TriggerPause();
 				break;
 				//Tulva
 			case 6:
@@ -407,13 +450,17 @@ public class DialogueManager : MonoBehaviour
 				GlobalResources.populationCount -= Mathf.Round(GlobalResources.populationCount * Random.Range(0.1f, 0.3f));
 				Debug.Log("Beast");
 				AudioManager.Instance.PlaySFX("EventBeast");
+				beastIMG.SetActive(true);
+				TriggerPause();
 				break;
 				// Peto on irti
 			case 8:
 			case 9:
 				Raid.GetComponent<DialogueTrigger>().TriggerDialogue();
 				AudioManager.Instance.PlaySFX("EventRaid");
+				raidIMG.SetActive(true);
 				GlobalResources.moneyCount -= Mathf.Round(GlobalResources.moneyCount * Random.Range(0.1f, 0.8f));
+				TriggerPause();
 				Debug.Log("Raid!");
 				break;
 				// Can't have shit in Detroit
@@ -421,6 +468,9 @@ public class DialogueManager : MonoBehaviour
 			case 10:
 				WhatIsTheCharge.GetComponent<DialogueTrigger>().TriggerDialogue();
 				AudioManager.Instance.PlaySFX("EventCharge");
+				whatIsTheImage.SetActive(true);
+				TriggerPause();
+				
 				GlobalResources.faithCount -= Mathf.Round(GlobalResources.faithCount * Random.Range(0.1f, 0.8f));
 				Debug.Log("What is the ...");
 				break;
