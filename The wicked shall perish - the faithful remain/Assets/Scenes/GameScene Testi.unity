@@ -8569,9 +8569,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb1cdd1107c9c4c4a93aacb0f54097da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  audioMixer: {fileID: 0}
+  masterSlider: {fileID: 0}
   musicSlider: {fileID: 0}
   sfxSlider: {fileID: 0}
   textSlider: {fileID: 0}
+  musicSource: {fileID: 1283988044}
+  sfxSource: {fileID: 883064931}
+  textSource: {fileID: 1762562696}
   musicSounds:
   - name: BGM
     volume: 1
@@ -8623,9 +8628,6 @@ MonoBehaviour:
   - name: TextSoundNegative
     volume: 1
     clip: {fileID: 8300000, guid: 022b0135f0bcf5247bc07e08c4073f91, type: 3}
-  musicSource: {fileID: 1283988044}
-  sfxSource: {fileID: 883064931}
-  textSource: {fileID: 1762562696}
 --- !u!4 &1424606299
 Transform:
   m_ObjectHideFlags: 0
