@@ -8,6 +8,7 @@ using System.Reflection.Metadata;
 
 public class GameManager : MonoBehaviour
 {
+    public static GameManager instance;
     GlobalResources globalResources;
     public TextMeshProUGUI incomeText;
     [SerializeField] Upgrades[] upgrades;
@@ -23,9 +24,27 @@ public class GameManager : MonoBehaviour
 
 
     public string playerId = "hfosdfldmfs";
-
-
     //float lastFaithValue = 0;
+
+
+    private void Awake()
+    {
+        if (instance == null)
+        {
+            DontDestroyOnLoad(gameObject);
+            instance = this;
+            
+            //Debug.Log("instance");
+            
+
+        }else
+        {
+            Destroy(gameObject);
+            Debug.LogWarning("destroyed game manager");
+            
+        }
+    }
+
 
     void Start()
     {
@@ -45,9 +64,14 @@ public class GameManager : MonoBehaviour
         //IdleCalculate();
     }
 
-    
-        
-    
+    public void OApplicationQuit()
+    {
+        StopAllCoroutines();
+    }
+
+
+
+
     /*void IdleCalculate()
     {
         float sum = 0;
