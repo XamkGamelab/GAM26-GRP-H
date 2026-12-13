@@ -7,6 +7,6 @@ public class DialogueTrigger : MonoBehaviour
 
     public void TriggerDialogue()
     {
-        FindAnyObjectByType<DialogueManager>().recieveDialogue(dialogue);
+        FindAnyObjectByType<DialogueManager>().receiveDialogue(dialogue);
     }
 }

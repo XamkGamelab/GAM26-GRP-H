@@ -1,4 +1,5 @@
 using System.Collections;
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -8,13 +9,13 @@ using UnityEngine.UIElements;
 public class GlobalResources : MonoBehaviour
 {
     //Hidden static float
-    public static float faithCount = 0;
-    public static float populationCount = 0;
-    public static float moneyCount = 0;
-    public static float foodCount = 0;
-    public static float housingCount = 0;
-    public static float militiaCount = 0;
-    public static float hereticCount = 0;
+    public static float faithCount;
+    public static float populationCount;
+    public static float moneyCount;
+    public static float foodCount;
+    public static float housingCount;
+    public static float militiaCount;
+    public static float hereticCount;
 
     //Visible float
     [Header("Resources")]
@@ -44,7 +45,7 @@ public class GlobalResources : MonoBehaviour
     float populationConstant = 2;
     float foodConstant = 1;
     float housingConstant = 1;
-    float militiaConstant = 2;
+    //float militiaConstant = 2;
     float HereticMultiplier = 0.1f;
 
     //upgrade values and other modifiers
@@ -74,6 +75,9 @@ public class GlobalResources : MonoBehaviour
     public GameObject housingUpgrades;
     public GameObject militiaUpgrades;
 
+    //public event Action<float> OnCurrencyEarned;
+    public static event Action<string, Dictionary<string, object>> OnCurrencyEarned;
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatic()
     {
@@ -96,8 +100,32 @@ public class GlobalResources : MonoBehaviour
         foodUpgradeLevel = foodUpgrades.GetComponent<Upgrades>().foodLevel;
         housingUpgradeLevel = housingUpgrades.GetComponent<Upgrades>().housingLevel;
 
+        populationCount = PlayerPrefs.GetFloat("savedPopulation");
+        faithCount = PlayerPrefs.GetFloat("savedFaith");
+        moneyCount = PlayerPrefs.GetFloat("savedMoney");
+        foodCount = PlayerPrefs.GetFloat("savedFood");
+        housingCount = PlayerPrefs.GetFloat("savedHousing");
+        militiaCount = PlayerPrefs.GetFloat("savedMilitia");
+        hereticCount = PlayerPrefs.GetFloat("savedHeretics");
+
     }
 
+    public void SaveData()
+    {
+        PlayerPrefs.SetFloat("savedPopulation", GlobalResources.populationCount);
+        Debug.Log("savedPopulation" + GlobalResources.populationCount);
+        PlayerPrefs.SetFloat("savedFaith", GlobalResources.faithCount);
+        PlayerPrefs.SetFloat("savedMoney", GlobalResources.moneyCount);
+        PlayerPrefs.SetFloat("savedFood", GlobalResources.foodCount);
+        PlayerPrefs.SetFloat("savedHousing", GlobalResources.housingCount);
+        PlayerPrefs.SetFloat("savedMilitia", GlobalResources.militiaCount);
+        PlayerPrefs.SetFloat("savedHeretics", GlobalResources.hereticCount);
+    }
+
+public void ResetData()
+    {
+        PlayerPrefs.DeleteAll();
+    }
     private void Update()
     {
         faithCount = Mathf.Clamp(faithCount, 0, Mathf.Infinity);
@@ -155,6 +183,14 @@ public class GlobalResources : MonoBehaviour
     {
         if (populationUpgradeLevel < 1) return;
         populationCount += ((Mathf.Pow(populationConstant, 1 + populationUpgradeLevel)) * GrowthLimiter * ((foodCount + housingCount) / 2)) * Time.deltaTime;// t�h�n mukaan ne upgrade arvot
+
+        Dictionary<string, object> currencyEarnedExtraData = new()
+            {
+                { "currencyType", "Population" },
+                { "currencyAmount", populationCount },
+                { "currencySource", "clicked" }
+            };
+            OnCurrencyEarned?.Invoke("currencyEarnedEvent", currencyEarnedExtraData);
     }
     public void PopulationClick()//The Button
     {
@@ -165,6 +201,7 @@ public class GlobalResources : MonoBehaviour
     {
         faithCount += ((Mathf.Pow(FaithPerCitizen, 1 + faithUpgradeLevel) * populationCount) * GrowthLimiter) * Time.deltaTime;
         faithCount -= hereticCount * Time.deltaTime;
+        
     }
 
     public void MoneyGen()
@@ -196,7 +233,9 @@ public class GlobalResources : MonoBehaviour
     public void MilitiaGen()
     {
         if (militiaUpgradeLevel < 1) return;
-        militiaCount += ((Mathf.Pow(militiaConstant, 1 + militiaUpgradeLevel)) * GrowthLimiter * ((foodCount + housingCount) /6)) * Time.deltaTime;
+        //militiaCount += ((Mathf.Pow(militiaConstant, 1 + militiaUpgradeLevel)) * GrowthLimiter * ((foodCount + housingCount) /6)) * Time.deltaTime;
+        //militiaCount += ((Mathf.Pow(militiaConstant, 1 + militiaUpgradeLevel))) * GrowthLimiter * hereticCount * Time.deltaTime;
+        militiaCount = hereticCount * (0.1f * militiaUpgradeLevel);
     }
 
     public void MilitiaBuy()
