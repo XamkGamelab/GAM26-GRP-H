@@ -6,5 +6,6 @@ using UnityEngine;
 public class Sound
 {
     public string name;
+    public float volume = 1.0f;
     public AudioClip clip;
 }
