@@ -59,6 +59,8 @@ public class DialogueManager : MonoBehaviour
 	[SerializeField] GameObject Raid;
 	[SerializeField] GameObject WhatIsTheCharge;
 
+	public GameObject whatIsTheImage;
+
 	float initialSpawn = 30f;
 	float minSpawnDelay = 20f;
 	float maxSpawnDelay = 80f;
@@ -152,6 +154,7 @@ public class DialogueManager : MonoBehaviour
 	IEnumerator TriggerPause()//Jos tarvii pistää aikaa väliin
 	{
 		yield return new WaitForSeconds(pauseAmount);
+		whatIsTheImage.SetActive(false);
 		DisplayNextSentence();
 	}
 
@@ -442,6 +445,9 @@ public class DialogueManager : MonoBehaviour
 			case 10:
 				WhatIsTheCharge.GetComponent<DialogueTrigger>().TriggerDialogue();
 				AudioManager.Instance.PlaySFX("EventCharge");
+				whatIsTheImage.SetActive(true);
+				TriggerPause();
+				
 				GlobalResources.faithCount -= Mathf.Round(GlobalResources.faithCount * Random.Range(0.1f, 0.8f));
 				Debug.Log("What is the ...");
 				break;
