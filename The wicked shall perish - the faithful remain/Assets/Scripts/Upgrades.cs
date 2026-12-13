@@ -84,7 +84,7 @@ public class Upgrades : MonoBehaviour
             
             faithLevel++;
             UpdateUI(0);
-
+            AudioManager.Instance.PlaySFX("UpgradeFaith");
             Dictionary<string, object> upgradePurchasedExtraData = new()
             {
                 { "upgradeType", "Housing Upgrade" },
@@ -106,7 +106,7 @@ public class Upgrades : MonoBehaviour
         {
             moneyLevel++;
             UpdateUI(5);
-
+            AudioManager.Instance.PlaySFX("UpgradeMoney");
             Dictionary<string, object> upgradePurchasedExtraData = new()
             {
                 { "upgradeType", "Housing Upgrade" },
@@ -129,7 +129,7 @@ public class Upgrades : MonoBehaviour
         {
             populationLevel++;
             UpdateUI(1);
-           
+           AudioManager.Instance.PlaySFX("UpgradePopulation");
            Dictionary<string, object> upgradePurchasedExtraData = new()
             {
                 { "upgradeType", "Housing Upgrade" },
@@ -160,7 +160,7 @@ public class Upgrades : MonoBehaviour
 
             militiaLevel++;
             UpdateUI(2);
-
+            AudioManager.Instance.PlaySFX("UpgradeMilitia");
             Dictionary<string, object> upgradePurchasedExtraData = new()
             {
                 { "upgradeType", "Militia Upgrade" },
@@ -192,7 +192,7 @@ public class Upgrades : MonoBehaviour
             }
             
             UpdateUI(3);
-           
+           AudioManager.Instance.PlaySFX("UpgradeFood");
            Dictionary<string, object> upgradePurchasedExtraData = new()
             {
                 { "upgradeType", "Food Upgrade" },
@@ -223,7 +223,7 @@ public class Upgrades : MonoBehaviour
             }
 
             UpdateUI(4);
-
+            AudioManager.Instance.PlaySFX("UpgradeHousing");
             Dictionary<string, object> upgradePurchasedExtraData = new()
             {
                 { "upgradeType", "Housing Upgrade" },
