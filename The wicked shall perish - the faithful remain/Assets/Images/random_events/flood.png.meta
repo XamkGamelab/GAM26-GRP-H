@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 31d612ed33f7d4941afb5163ed83952a
+guid: 0be58ac24227af444b2a3490aa7f9245
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -910926995946272578
-    second: plague_doctor_0
+      213: -4748633351599017014
+    second: flood_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: plague_doctor_0
+      name: flood_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 2291
-        height: 3619
+        width: 879
+        height: 307
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: eb80f4639bcbb53f0800000000000000
-      internalID: -910926995946272578
+      spriteID: ac33e554027791eb0800000000000000
+      internalID: -4748633351599017014
       vertices: []
       indices: 
       edges: []
