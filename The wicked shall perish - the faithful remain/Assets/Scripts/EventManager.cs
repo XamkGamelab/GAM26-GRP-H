@@ -2,7 +2,7 @@ using Newtonsoft.Json;
 using UnityEngine;
 using System;
 using System.Collections.Generic;
-using UnityEditor.Overlays;
+//using UnityEditor.Overlays;
 
 
 
@@ -26,7 +26,7 @@ public class EventManager
     {
         GameManager.playerCreated += SaveData;
         GameManager.sessionStarted += SaveData;
-        GameManager.OnUpdateTrackedPlaytime += SaveData;
+        //GameManager.OnUpdateTrackedPlaytime += SaveData;
         Upgrades.OnUpgradePurchased += SaveData;
         //Upgrades.OnFaithUpgradePurchased += SaveData
         //Upgrades.OnFoodUpgradePurchased += SaveData;

@@ -15,7 +15,7 @@ public class GameManager : MonoBehaviour
 
     public static event Action<string, Dictionary<string, object>> playerCreated;
     public static event Action<string, Dictionary<string, object>> sessionStarted;
-    public static event Action<string, Dictionary<string, object>> OnUpdateTrackedPlaytime;
+    //public static event Action<string, Dictionary<string, object>> OnUpdateTrackedPlaytime;
 
     public static string PlayerId { get; private set; }
     public static long SessionId { get; private set; }

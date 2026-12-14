@@ -5,22 +5,17 @@ using UnityEngine.SceneManagement;
 
 public class SceneChanger : MonoBehaviour
 {
-    [SerializeField] string gameSceneName;
-    [SerializeField] string settingsSceneName;
-    [SerializeField] string menuSceneName;
+    [SerializeField] string mainSceneName;
+    [SerializeField] string testSceneName;
 
-    public void Play()
+    public void MainScene()
     {
-        SceneManager.LoadScene(gameSceneName);
+        SceneManager.LoadScene(mainSceneName);
     }
 
-    public void Settings()
+    public void TestScene()
     {
-        SceneManager.LoadScene(settingsSceneName);
-    }
-    public void Menu()
-    {
-        SceneManager.LoadScene(menuSceneName);
+        SceneManager.LoadScene(testSceneName);
     }
 
     public void Exit()

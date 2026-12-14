@@ -248,6 +248,11 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &22212672 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7242980976815944189, guid: 6b5bbdc70e7c632499ca6310e74943b6, type: 3}
+  m_PrefabInstance: {fileID: 5922034680106132792}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &62722058
 GameObject:
   m_ObjectHideFlags: 0
@@ -1859,9 +1864,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58b29c50c39c3884981ef9825e3810bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneManager
-  gameSceneName: GameScene
-  settingsSceneName: Settings
-  menuSceneName: MainMenu
+  mainSceneName: 
+  testSceneName: 
 --- !u!4 &1212932435
 Transform:
   m_ObjectHideFlags: 0
@@ -3294,12 +3298,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ca1784c5f79fad4e9d00a85674c111c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIController
-  openSettingsBtn: {fileID: 1409710830}
-  closeSettingsBtn: {fileID: 2006116881}
-  openCreditsBtn: {fileID: 664339667}
-  closeCreditsBtn: {fileID: 7806360598210607394}
+  mainMenu: {fileID: 22212672}
+  gameMenu: {fileID: 0}
   settingsMenu: {fileID: 2006116880}
   creditsMenu: {fileID: 4004554121458298234}
+  openGameBtn: {fileID: 0}
+  openSettingsBtn: {fileID: 1409710830}
+  openCreditsBtn: {fileID: 664339667}
+  openMenuInGameBtn: {fileID: 0}
+  openMenuViaResetBtn: {fileID: 0}
+  closeSettingsBtn: {fileID: 2006116881}
+  closeCreditsBtn: {fileID: 7806360598210607394}
+  closeGameViaMenuBtn: {fileID: 0}
+  closeGameViaSettingsBtn: {fileID: 0}
 --- !u!1 &2103274984
 GameObject:
   m_ObjectHideFlags: 0
